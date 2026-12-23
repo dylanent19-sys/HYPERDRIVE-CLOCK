@@ -569,7 +569,7 @@ class HyperdriveWallpaperService : WallpaperService() {
             val ampmText = if (use24) "24H" else if (hour >= 12) "P M" else "A M"
             val dateText = SimpleDateFormat("EEEE, MMMM d", Locale.getDefault()).format(date).uppercase(Locale.getDefault())
             paint.style = Paint.Style.FILL
-            paint.typeface = Typeface.create("sans-serif", Typeface.BLACK)
+            paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
             paint.textAlign = Paint.Align.CENTER
             paint.color = Color.WHITE
             paint.textSize = min(w * .08f, radius * .18f)
