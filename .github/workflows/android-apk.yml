@@ -28,6 +28,10 @@ jobs:
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Package current clock interface into Android app
+        run: |
+          mkdir -p app/src/main/assets
+          cp index.html sw.js manifest.webmanifest icon.svg app/src/main/assets/
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
