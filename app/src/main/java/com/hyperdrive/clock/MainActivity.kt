@@ -114,6 +114,23 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun setWallpaperVisualSettings(reactorTheme: String, engineEffect: String, orbitSpeed: Float,
+                                       background: String, accent: String, use24: Boolean) {
+            val allowedThemes = setOf("default", "violet", "sunrise", "emerald", "ice")
+            val allowedEffects = setOf("ion", "plasma", "solar", "ghost")
+            val allowedBackgrounds = setOf("deep", "nebula", "aurora", "void")
+            activity.getSharedPreferences("hyperdrive_wallpaper_prefs", android.content.Context.MODE_PRIVATE)
+                .edit()
+                .putString("reactor_theme", if (reactorTheme in allowedThemes) reactorTheme else "default")
+                .putString("engine_effect", if (engineEffect in allowedEffects) engineEffect else "ion")
+                .putFloat("orbit_speed", orbitSpeed.coerceIn(1.2f, 4.5f))
+                .putString("background", if (background in allowedBackgrounds) background else "deep")
+                .putString("accent", if (accent.matches(Regex("^#[0-9A-Fa-f]{6}$"))) accent else "#59eaff")
+                .putBoolean("use24", use24)
+                .apply()
+        }
+
+        @JavascriptInterface
         fun vibrate() {
             val vibrator = activity.getSystemService(android.os.Vibrator::class.java)
             if (Build.VERSION.SDK_INT >= 26) vibrator?.vibrate(android.os.VibrationEffect.createWaveform(longArrayOf(0, 180, 100, 180, 100, 350), -1))
