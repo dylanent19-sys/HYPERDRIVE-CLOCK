@@ -1,6 +1,7 @@
 {
   "name": "HYPERDRIVE CLOCK",
   "short_name": "Hyperdrive",
+  "id": "./",
   "description": "A living cosmic time engine.",
   "start_url": "./",
   "scope": "./",
@@ -8,12 +9,13 @@
   "orientation": "portrait",
   "background_color": "#050817",
   "theme_color": "#050817",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "./icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
