@@ -246,7 +246,6 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.textSize = min(w * .019f, 13f)
             paint.color = Color.rgb(119, 157, 205)
             canvas.drawText("COSMIC TIME ENGINE", cx, h * .13f, paint)
-            paint.letterSpacing = 0f
             paint.textSize = min(w * .021f, 15f)
             paint.color = Color.argb(185, 136, 176, 220)
             canvas.drawText("LIVE REACTOR  •  ORBITAL SYSTEM", cx, h * .74f, paint)
