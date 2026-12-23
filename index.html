@@ -58,7 +58,7 @@ header{position:relative;width:min(100%,440px)}
 .systems-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .systems-title{font-size:14px;font-weight:950;letter-spacing:.2em;color:#e8fbff}
 .systems-close{width:44px;height:44px;border:1px solid #6bdfff55;border-radius:12px;background:#111d37;color:#eafaff;font-size:22px}
-.system-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.system-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px}
 .system-tab{min-height:42px;border:1px solid #46658a;border-radius:10px;background:#101a32;color:#9fb8dc;font-size:9px;font-weight:900;letter-spacing:.08em}
 .system-tab.active{color:#061323;background:linear-gradient(120deg,#5deaff,#a58aff);border-color:#baf7ff}
 .system-page{display:none}.system-page.active{display:block}
@@ -97,6 +97,9 @@ body[data-theme="sunrise"] #dial{filter:hue-rotate(112deg) saturate(1.18)}
 body[data-theme="emerald"] #dial{filter:hue-rotate(205deg) saturate(1.12)}
 body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
 @media(max-width:380px){.systems-card{padding:13px}.system-tabs{gap:4px}.system-tab{font-size:8px}.systems-trigger{font-size:9px;padding:8px}}
+/* Mission Control command deck */
+.mission-topline{display:flex;justify-content:space-between;color:#80eaff;font-size:9px;font-weight:900;letter-spacing:.16em;margin:2px 0 10px}.mission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mission-stat{padding:12px;border:1px solid #3e6287;border-radius:13px;background:linear-gradient(145deg,#10213d,#091328)}.mission-stat small{display:block;color:#8faed3;font-size:8px;font-weight:850;letter-spacing:.12em}.mission-stat strong{display:block;margin-top:7px;color:#eafaff;font-size:22px;font-weight:950;font-variant-numeric:tabular-nums}.mission-section-title{margin:19px 0 9px;color:#a9c9eb;font-size:10px;font-weight:950;letter-spacing:.16em}.focus-presets,.quick-launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.quick-launch{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-preset{padding:10px 6px}.focus-console{margin-top:12px;padding:14px;border:1px solid #4e7ca4;border-radius:16px;background:radial-gradient(circle at 50% 0,#18385c,#091328 72%);text-align:center}.focus-caption{font-size:9px;color:#9bbbe0;letter-spacing:.13em;font-weight:850}.focus-clock{margin:8px 0;font-size:clamp(38px,12vw,54px);font-weight:950;letter-spacing:-.04em;color:#eaffff;text-shadow:0 0 20px #4ceaff88;font-variant-numeric:tabular-nums}.focus-track{height:5px;border-radius:8px;background:#07101f;overflow:hidden}.focus-track>div{height:100%;width:0;background:linear-gradient(90deg,#54eaff,#a18aff,#ff63d9);box-shadow:0 0 12px #54eaff;transition:width .3s}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.achievement{padding:10px;border:1px solid #354d6b;border-radius:11px;background:#0b172b;color:#7186a6;font-size:10px;font-weight:850}.achievement.unlocked{border-color:#8d7be8;color:#e8ddff;box-shadow:inset 0 0 18px #8b75ff18}.achievement span{display:block;font-size:17px;margin-bottom:5px}.mission-log-item{display:flex;justify-content:space-between;gap:8px;align-items:center}.mission-log-item small{color:#8ca9cf;font-size:9px}.mission-log-item strong{font-size:11px;color:#e7faff}@media(max-width:380px){.system-tabs{gap:3px}.system-tab{font-size:7px;letter-spacing:.02em}.mission-stat{padding:9px}.mission-stat strong{font-size:19px}}
+
 
 </style>
 </head>
@@ -124,7 +127,7 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
  <section class="systems-card" role="dialog" aria-modal="true" aria-labelledby="systemsHeading">
   <div class="systems-head"><div><div class="systems-title" id="systemsHeading">HYPERDRIVE SYSTEMS</div><div class="system-note" style="margin-top:4px">MISSION CONTROL • LOCAL DEVICE</div></div><button class="systems-close" id="systemsClose" aria-label="Close systems">×</button></div>
   <nav class="system-tabs" aria-label="Hyperdrive systems">
-   <button class="system-tab active" data-page="alarm">ALARM</button><button class="system-tab" data-page="timer">TIMER</button><button class="system-tab" data-page="world">WORLD</button><button class="system-tab" data-page="reactor">REACTOR</button>
+   <button class="system-tab active" data-page="mission">MISSION</button><button class="system-tab" data-page="alarm">ALARM</button><button class="system-tab" data-page="timer">TIMER</button><button class="system-tab" data-page="world">WORLD</button><button class="system-tab" data-page="reactor">REACTOR</button>
   </nav>
   <section class="system-page active" id="page-alarm">
    <label class="system-label" for="alarmTime">SET ALARM TIME</label><input class="system-input" id="alarmTime" type="time" value="07:00">
@@ -158,6 +161,23 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
    <label class="system-label" for="backgroundChoice">COSMIC BACKGROUND</label><select class="system-select" id="backgroundChoice"><option value="deep">DEEP SPACE</option><option value="nebula">NEBULA CLOUD</option><option value="aurora">AURORA FIELD</option><option value="void">DARK VOID</option></select>
    <label class="system-label" for="shipEffectChoice">SPACESHIP ENGINE EFFECT</label><select class="system-select" id="shipEffectChoice"><option value="ion">ION STREAM • CYAN</option><option value="plasma">PLASMA • MAGENTA</option><option value="solar">SOLAR • GOLD</option><option value="ghost">GHOST • ICE BLUE</option></select>
    <label class="system-label" for="shipSpeedChoice">ORBIT SPEED <span id="shipSpeedLabel">2.25×</span></label><input class="system-input" id="shipSpeedChoice" type="range" min="1.2" max="4.5" step="0.15" value="2.25">
+  </section>
+<section class="system-page active" id="page-mission">
+   <div class="mission-topline"><span>COMMAND OVERVIEW</span><span id="missionDay">TODAY</span></div>
+   <div class="mission-grid">
+    <div class="mission-stat"><small>ARMED ALARMS</small><strong id="missionAlarmCount">0</strong></div>
+    <div class="mission-stat"><small>FOCUS TODAY</small><strong id="missionFocusToday">0 min</strong></div>
+    <div class="mission-stat"><small>MISSIONS DONE</small><strong id="missionSessionCount">0</strong></div>
+    <div class="mission-stat"><small>ACTIVE TIMER</small><strong id="missionTimerStatus">IDLE</strong></div>
+   </div>
+   <div class="mission-section-title">FOCUS MISSIONS</div>
+   <div class="focus-presets"><button class="system-action focus-preset" data-focus-min="25">25 MIN</button><button class="system-action focus-preset" data-focus-min="50">50 MIN</button><button class="system-action focus-preset" data-focus-min="90">90 MIN</button></div>
+   <label class="system-label" for="focusCustomMinutes">CUSTOM MISSION • MINUTES</label><div class="system-row"><input class="system-input" id="focusCustomMinutes" type="number" min="1" max="240" value="30"><button class="system-action" id="focusCustomStart">LAUNCH</button></div>
+   <div class="focus-console"><div class="focus-caption" id="focusStatus">READY FOR YOUR NEXT MISSION</div><div class="focus-clock" id="focusReadout">25:00</div><div class="focus-track"><div id="focusProgress"></div></div><div class="system-row"><button class="system-action" id="focusStart">START FOCUS</button><button class="system-action secondary" id="focusReset">RESET</button></div></div>
+   <div class="mission-section-title">QUICK LAUNCH</div><div class="quick-launch"><button class="system-action secondary" data-quick-page="alarm">+ NEW ALARM</button><button class="system-action secondary" data-quick-page="timer">MISSION TIMER</button><button class="system-action secondary" data-quick-page="world">WORLD CLOCKS</button><button class="system-action secondary" data-quick-page="reactor">REACTOR LAB</button></div>
+   <div class="mission-section-title">PILOT ACHIEVEMENTS</div><div class="achievement-grid" id="achievementGrid"></div>
+   <div class="mission-section-title">MISSION LOG</div><div class="system-list" id="missionHistory"></div>
+   <p class="system-note">Focus sessions and achievements are saved on this device. Keep HYPERDRIVE open during a focus mission so its completion alert can run.</p>
   </section>
  </section>
 </div>
@@ -260,13 +280,31 @@ ctx.restore();
  const saveAlarms=()=>{try{localStorage.setItem(alarmStoreKey,JSON.stringify(alarms))}catch(_){}};
  function playChime(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();[0,1,2].forEach((n)=>{const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=[660,880,990][n];gain.gain.setValueAtTime(.0001,ac.currentTime+n*.2);gain.gain.exponentialRampToValueAtTime(.18,ac.currentTime+n*.2+.035);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+n*.2+.42);osc.connect(gain);gain.connect(ac.destination);osc.start(ac.currentTime+n*.2);osc.stop(ac.currentTime+n*.2+.45)});setTimeout(()=>ac.close(),1500)}catch(_){}}
  function vibrate(){if(navigator.vibrate)navigator.vibrate([180,100,180,100,350])}
- function openSystems(page='alarm'){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.querySelectorAll('.system-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.system-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));renderAlarms();renderWorld()}
+ function openSystems(page='mission'){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.querySelectorAll('.system-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.system-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));renderAlarms();renderWorld()}
  function closeSystems(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true')}
- document.getElementById('systemsOpen').addEventListener('click',()=>openSystems('alarm'));
+ document.getElementById('systemsOpen').addEventListener('click',()=>openSystems('mission'));
  document.getElementById('systemsClose').addEventListener('click',closeSystems);
  panel.addEventListener('click',e=>{if(e.target===panel)closeSystems()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSystems()});
  document.querySelectorAll('.system-tab').forEach(b=>b.addEventListener('click',()=>openSystems(b.dataset.page)));
+
+ // MISSION CONTROL: focus sessions, local mission history, achievements and quick launch.
+ const focusKey='hyperdrive-focus-history-v1';let focusHistory=[];try{focusHistory=JSON.parse(localStorage.getItem(focusKey)||'[]');if(!Array.isArray(focusHistory))focusHistory=[]}catch(_){focusHistory=[]}
+ let focusDuration=25*60*1000,focusRemaining=focusDuration,focusEnds=0,focusRunning=false;
+ const focusReadout=document.getElementById('focusReadout'),focusStatus=document.getElementById('focusStatus');
+ function saveFocusHistory(){try{localStorage.setItem(focusKey,JSON.stringify(focusHistory.slice(0,60)))}catch(_){}}
+ function formatFocus(ms){const t=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+ function chooseFocus(minutes){focusRunning=false;focusDuration=Math.max(1,Math.min(240,minutes))*60000;focusRemaining=focusDuration;focusReadout.textContent=formatFocus(focusRemaining);focusStatus.textContent=minutes+' MINUTE MISSION READY';document.getElementById('focusStart').textContent='START FOCUS';document.getElementById('focusProgress').style.width='0%';updateMissionDashboard()}
+ function completeFocus(){focusRunning=false;focusRemaining=0;focusReadout.textContent='00:00';focusStatus.textContent='MISSION COMPLETE • WELL DONE';document.getElementById('focusStart').textContent='START FOCUS';focusHistory.unshift({date:new Date().toISOString(),minutes:Math.round(focusDuration/60000)});saveFocusHistory();playChime();vibrate();showWakeEffect('FOCUS COMPLETE');renderMissionControl()}
+ function updateFocusMission(){if(focusRunning){focusRemaining=Math.max(0,focusEnds-Date.now());if(focusRemaining===0){completeFocus();return}}focusReadout.textContent=formatFocus(focusRemaining);document.getElementById('focusProgress').style.width=((1-focusRemaining/focusDuration)*100)+'%';updateMissionDashboard()}
+ document.querySelectorAll('[data-focus-min]').forEach(b=>b.addEventListener('click',()=>chooseFocus(Number(b.dataset.focusMin))));
+ document.getElementById('focusCustomStart').addEventListener('click',()=>{const n=Number(document.getElementById('focusCustomMinutes').value);if(Number.isFinite(n)&&n>=1&&n<=240)chooseFocus(Math.floor(n));else{focusStatus.textContent='CHOOSE 1–240 MINUTES'}});
+ document.getElementById('focusStart').addEventListener('click',()=>{if(focusRunning){focusRemaining=Math.max(0,focusEnds-Date.now());focusRunning=false;focusStatus.textContent='MISSION PAUSED';document.getElementById('focusStart').textContent='RESUME MISSION'}else{if(focusRemaining<=0)chooseFocus(Math.round(focusDuration/60000));focusEnds=Date.now()+focusRemaining;focusRunning=true;focusStatus.textContent='FOCUS MISSION IN PROGRESS';document.getElementById('focusStart').textContent='PAUSE MISSION'}updateFocusMission()});
+ document.getElementById('focusReset').addEventListener('click',()=>{focusRunning=false;focusRemaining=focusDuration;focusStatus.textContent='MISSION RESET • READY';document.getElementById('focusStart').textContent='START FOCUS';updateFocusMission()});
+ document.querySelectorAll('[data-quick-page]').forEach(b=>b.addEventListener('click',()=>openSystems(b.dataset.quickPage)));
+ function updateMissionDashboard(){const today=new Date().toDateString(),todayItems=focusHistory.filter(x=>new Date(x.date).toDateString()===today);document.getElementById('missionDay').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}).toUpperCase();document.getElementById('missionAlarmCount').textContent=alarms.filter(a=>a.enabled).length;document.getElementById('missionFocusToday').textContent=todayItems.reduce((n,x)=>n+x.minutes,0)+' min';document.getElementById('missionSessionCount').textContent=todayItems.length;document.getElementById('missionTimerStatus').textContent=timerRunning?'RUNNING':focusRunning?'FOCUS':'IDLE'}
+ function renderMissionControl(){updateMissionDashboard();const total=focusHistory.length,totalMinutes=focusHistory.reduce((n,x)=>n+x.minutes,0);const achievements=[['🚀','FIRST FLIGHT','Complete 1 focus mission',total>=1],['⚡','ENERGY ONLINE','Complete 5 missions',total>=5],['🌌','DEEP SPACE','Complete 10 missions',total>=10],['🏆','TIME MASTER','Log 5 focus hours',totalMinutes>=300]];const grid=document.getElementById('achievementGrid');grid.innerHTML='';achievements.forEach(a=>{const el=document.createElement('div');el.className='achievement'+(a[3]?' unlocked':'');const icon=document.createElement('span');icon.textContent=a[0];const title=document.createElement('strong');title.textContent=a[1];const detail=document.createElement('div');detail.textContent=a[2];el.append(icon,title,detail);grid.append(el)});const host=document.getElementById('missionHistory');host.innerHTML='';if(!focusHistory.length){host.innerHTML='<div class="system-note">NO COMPLETED MISSIONS YET. YOUR FIRST FLIGHT STARTS HERE.</div>'}else{focusHistory.slice(0,8).forEach(x=>{const item=document.createElement('div');item.className='system-item mission-log-item';const left=document.createElement('strong');left.textContent=x.minutes+' MIN FOCUS';const right=document.createElement('small');right.textContent=new Date(x.date).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});item.append(left,right);host.append(item)})}}
+ renderMissionControl();
  function renderAlarms(){const host=document.getElementById('alarmList');host.innerHTML='';if(!alarms.length){host.innerHTML='<div class="system-note">NO ALARMS ARMED YET.</div>';return}alarms.forEach(a=>{const item=document.createElement('div');item.className='system-item';const info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=a.time;info.querySelector('small').textContent=(a.label||'Hyperdrive alarm')+' • '+(a.enabled?'ARMED':'PAUSED');const toggle=document.createElement('button');toggle.className='system-action secondary';toggle.textContent=a.enabled?'PAUSE':'ENABLE';toggle.addEventListener('click',()=>{a.enabled=!a.enabled;saveAlarms();renderAlarms()});const remove=document.createElement('button');remove.className='system-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove alarm');remove.addEventListener('click',()=>{alarms=alarms.filter(x=>x.id!==a.id);saveAlarms();renderAlarms()});item.append(info,toggle,remove);host.append(item)})}
  document.getElementById('addAlarm').addEventListener('click',()=>{const time=document.getElementById('alarmTime').value;if(!time){document.getElementById('alarmTime').focus();return}alarms.push({id:Date.now()+Math.random(),time,label:document.getElementById('alarmLabel').value.trim(),enabled:true,lastFired:''});saveAlarms();renderAlarms()});
  document.getElementById('testAlarm').addEventListener('click',()=>{playChime();vibrate();showWakeEffect('ALARM TEST')});
@@ -296,8 +334,8 @@ ctx.restore();
  shipSpeedChoice.value=String(shipSpeed);document.getElementById('shipSpeedLabel').textContent=shipSpeed.toFixed(2)+'×';
  shipSpeedChoice.addEventListener('input',()=>{shipSpeed=Number(shipSpeedChoice.value);document.getElementById('shipSpeedLabel').textContent=shipSpeed.toFixed(2)+'×';try{localStorage.setItem('hyperdrive-ship-speed',String(shipSpeed))}catch(_){}});
  try{setTheme(localStorage.getItem('hyperdrive-theme')||'default')}catch(_){setTheme('default')}
- setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld()},250);
- renderAlarms();
+ setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld();updateFocusMission()},250);
+ renderAlarms();renderMissionControl();
 
  function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 $('formatToggle').addEventListener('click',()=>{use24=!use24});
