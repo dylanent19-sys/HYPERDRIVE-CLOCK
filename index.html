@@ -50,7 +50,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 @media(max-height:650px){.shell{padding-top:14px;padding-bottom:12px}.clock-wrap{width:min(70vw,340px)}.date{margin-top:8px}}
 
 /* Hyperdrive systems console */
-.systems-trigger{position:absolute;right:0;top:0;min-height:44px;padding:9px 13px;border:1px solid #59eaff66;border-radius:12px;background:#101d39cc;color:#c9faff;font:800 10px inherit;letter-spacing:.16em;box-shadow:0 0 18px #39dfff22}
+.systems-trigger{position:absolute;right:0;top:0;min-height:44px;padding:9px 13px;border:1px solid #59eaff66;border-radius:12px;background:#101d39cc;color:#c9faff;font:800 10px system-ui,sans-serif;letter-spacing:.16em;box-shadow:0 0 18px #39dfff22}
 header{position:relative;width:min(100%,440px)}
 #systemsPanel{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;padding:16px;background:#020611df;backdrop-filter:blur(14px)}
 #systemsPanel.open{display:flex}
@@ -63,8 +63,8 @@ header{position:relative;width:min(100%,440px)}
 .system-tab.active{color:#061323;background:linear-gradient(120deg,#5deaff,#a58aff);border-color:#baf7ff}
 .system-page{display:none}.system-page.active{display:block}
 .system-label{display:block;margin:12px 0 6px;color:#a9c6e8;font-size:10px;font-weight:800;letter-spacing:.12em}
-.system-input,.system-select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #54749b;border-radius:11px;background:#071126;color:#f2fbff;font:700 15px inherit;outline:none}
-.system-action{min-height:44px;padding:10px 15px;border:1px solid #63eaff88;border-radius:11px;background:linear-gradient(120deg,#163b60,#30275c);color:#e9fcff;font:850 10px inherit;letter-spacing:.1em}
+.system-input,.system-select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #54749b;border-radius:11px;background:#071126;color:#f2fbff;font:700 15px system-ui,sans-serif;outline:none}
+.system-action{min-height:44px;padding:10px 15px;border:1px solid #63eaff88;border-radius:11px;background:linear-gradient(120deg,#163b60,#30275c);color:#e9fcff;font:850 10px system-ui,sans-serif;letter-spacing:.1em}
 .system-action.secondary{background:#111b31;border-color:#64799a;color:#c7d8f0}
 .system-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .system-row>*{flex:1}
