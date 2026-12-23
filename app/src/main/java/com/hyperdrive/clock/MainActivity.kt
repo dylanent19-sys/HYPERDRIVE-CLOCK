@@ -84,18 +84,32 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun openLiveWallpaperPicker() {
-            activity.runOnUiThread {
-                try {
-                    val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
-                        putExtra(
-                            WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
-                            ComponentName(activity, HyperdriveWallpaperService::class.java)
-                        )
-                    }
-                    activity.startActivity(intent)
-                } catch (_: Exception) {
-                    Toast.makeText(activity, "Live wallpaper setup is unavailable on this device.", Toast.LENGTH_LONG).show()
+            activity.runOnUiThread { launchWallpaperPicker(false) }
+        }
+
+        @JavascriptInterface
+        fun applyWallpaperTheme(themeId: String) {
+            val allowedThemes = setOf("default", "nebula", "solar", "aurora", "ice")
+            val selectedTheme = if (allowedThemes.contains(themeId)) themeId else "default"
+            activity.getSharedPreferences("hyperdrive_wallpaper_prefs", MODE_PRIVATE)
+                .edit().putString("theme", selectedTheme).apply()
+            activity.runOnUiThread { launchWallpaperPicker(true) }
+        }
+
+        private fun launchWallpaperPicker(showThemeMessage: Boolean) {
+            try {
+                val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+                    putExtra(
+                        WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                        ComponentName(activity, HyperdriveWallpaperService::class.java)
+                    )
                 }
+                activity.startActivity(intent)
+                if (showThemeMessage) {
+                    Toast.makeText(activity, "Theme preview ready. Confirm SET WALLPAPER to apply it.", Toast.LENGTH_LONG).show()
+                }
+            } catch (_: Exception) {
+                Toast.makeText(activity, "Live wallpaper setup is unavailable on this device.", Toast.LENGTH_LONG).show()
             }
         }
 
