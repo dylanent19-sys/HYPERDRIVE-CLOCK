@@ -81,7 +81,7 @@ const hourPalette=['#00e5ff','#a78bfa','#ffd166','#ff5bd6','#37baff','#ff8a4c','
 const shipColor=hourPalette[d.getHours()%hourPalette.length];
 const frameDelta=shipLast?Math.min((now-shipLast)/1000,.05):0;shipLast=now;
 shipPhase=(shipPhase+frameDelta*2.25)%(Math.PI*2);
-const shipAngle=shipPhase,shipX=c+Math.cos(shipAngle)*R,shipY=c+Math.sin(shipAngle)*R;
+const shipAngle=shipPhase,shipX=c+Math.cos(shipAngle)*R*.88,shipY=c+Math.sin(shipAngle)*R*.88;
 // Position follows the orbit; nose points along its forward tangent.
 ctx.save();ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI);ctx.scale(1.42,1.42);
 const pulse=.72+.28*Math.sin(now*.012);
