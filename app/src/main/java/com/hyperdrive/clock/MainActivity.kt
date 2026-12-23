@@ -91,7 +91,7 @@ class MainActivity : Activity() {
         fun applyWallpaperTheme(themeId: String) {
             val allowedThemes = setOf("default", "nebula", "solar", "aurora", "ice")
             val selectedTheme = if (allowedThemes.contains(themeId)) themeId else "default"
-            activity.getSharedPreferences("hyperdrive_wallpaper_prefs", MODE_PRIVATE)
+            activity.getSharedPreferences("hyperdrive_wallpaper_prefs", android.content.Context.MODE_PRIVATE)
                 .edit().putString("theme", selectedTheme).apply()
             activity.runOnUiThread { launchWallpaperPicker(true) }
         }
