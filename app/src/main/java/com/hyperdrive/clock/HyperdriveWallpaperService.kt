@@ -151,6 +151,13 @@ class HyperdriveWallpaperService : WallpaperService() {
                 "solar" -> -178f
                 "aurora" -> -68f
                 "ice" -> -20f
+                "crimson" -> 132f
+                "ocean" -> -42f
+                "violet" -> 72f
+                "eclipse" -> 248f
+                "supernova" -> 168f
+                "emerald" -> -92f
+                "rose" -> 292f
                 else -> 0f
             }
             val reactorThemeShift = when (reactorTheme) {
@@ -162,10 +169,10 @@ class HyperdriveWallpaperService : WallpaperService() {
             }
             val themeShift = galleryShift + reactorThemeShift
             val themeSaturation = when (wallpaperTheme) {
-                "nebula" -> 1.08f
-                "solar" -> 1.12f
-                "aurora" -> 1.08f
-                "ice" -> .88f
+                "nebula", "aurora", "violet", "emerald", "rose" -> 1.12f
+                "solar", "crimson", "supernova" -> 1.18f
+                "ice", "ocean" -> .96f
+                "eclipse" -> .82f
                 else -> 1f
             }
             val hourMood = arrayOf(0f to 226f, 5f to 38f, 9f to 188f, 16f to 205f,
@@ -209,12 +216,30 @@ class HyperdriveWallpaperService : WallpaperService() {
                 "nebula" -> Color.rgb(59, 28, 98)
                 "aurora" -> Color.rgb(18, 75, 85)
                 "void" -> Color.rgb(16, 23, 41)
+                "solar" -> Color.rgb(132, 57, 20)
+                "ice" -> Color.rgb(29, 102, 149)
+                "crimson" -> Color.rgb(141, 23, 74)
+                "ocean" -> Color.rgb(7, 91, 120)
+                "violet" -> Color.rgb(103, 56, 165)
+                "eclipse" -> Color.rgb(73, 60, 105)
+                "supernova" -> Color.rgb(185, 75, 40)
+                "emerald" -> Color.rgb(22, 118, 83)
+                "rose" -> Color.rgb(142, 44, 115)
                 else -> Color.rgb(23, 32, 75)
             }
             val bgMid = when (backgroundChoice) {
                 "nebula" -> Color.rgb(11, 16, 48)
                 "aurora" -> Color.rgb(7, 28, 42)
                 "void" -> Color.rgb(3, 5, 12)
+                "solar" -> Color.rgb(35, 12, 24)
+                "ice" -> Color.rgb(3, 11, 32)
+                "crimson" -> Color.rgb(16, 5, 18)
+                "ocean" -> Color.rgb(2, 12, 29)
+                "violet" -> Color.rgb(8, 6, 25)
+                "eclipse" -> Color.rgb(2, 4, 13)
+                "supernova" -> Color.rgb(9, 6, 17)
+                "emerald" -> Color.rgb(3, 18, 15)
+                "rose" -> Color.rgb(16, 7, 25)
                 else -> Color.rgb(11, 16, 48)
             }
             canvas.drawColor(Color.rgb(5, 8, 23))
