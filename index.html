@@ -144,7 +144,33 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
 @media(min-width:560px){#systemsPanel{align-items:center;padding:18px}.systems-card{border-bottom:1px solid rgba(111,204,255,.22);border-radius:24px}}
 @media(max-height:700px){.systems-card{max-height:94svh;padding-top:13px}.systems-head{margin-bottom:7px}.system-tabs{margin-bottom:6px}.system-label{margin-top:10px}.system-action{min-height:40px}}
 
-\n.wallpapers-trigger{left:0;right:auto}\n@media(max-width:380px){.wallpapers-trigger{font-size:8px;padding:8px 7px;letter-spacing:.08em}.systems-trigger{font-size:8px;padding:8px 7px}}\n</style>
+\n.wallpapers-trigger{left:0;right:auto}\n@media(max-width:380px){.wallpapers-trigger{font-size:8px;padding:8px 7px;letter-spacing:.08em}.systems-trigger{font-size:8px;padding:8px 7px}}\n
+#wallpaperGallery{position:fixed;inset:0;z-index:26;display:none;align-items:center;justify-content:center;padding:16px;background:#020611eF;backdrop-filter:blur(16px)}
+#wallpaperGallery.open{display:flex}
+.wallpaper-gallery-card{width:min(100%,470px);max-height:min(90svh,760px);overflow:auto;padding:19px;border:1px solid #6bdfff55;border-radius:24px;background:radial-gradient(circle at 50% 0,#1b3157,#0a1228 58%,#050a17);box-shadow:0 0 44px #31dfff26,inset 0 1px #ffffff20}
+.wallpaper-gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}
+.wallpaper-gallery-kicker{font-size:8px;font-weight:900;letter-spacing:.2em;color:#74eaff}
+.wallpaper-gallery-title{margin-top:6px;color:#f0fbff;font-size:16px;font-weight:950;letter-spacing:.12em}
+.wallpaper-gallery-sub{margin-top:6px;color:#91a9c9;font-size:10px;line-height:1.5}
+.wallpaper-gallery-close{flex:0 0 42px;height:42px;border:1px solid #6bdfff55;border-radius:12px;background:#111d37;color:#eafaff;font-size:23px}
+.wallpaper-choices{display:grid;gap:9px}
+.wallpaper-choice{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:11px;width:100%;min-height:82px;padding:9px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(110deg,#14213b,#0a1328);color:#eefaff;text-align:left}
+.wallpaper-choice:active{transform:scale(.985)}
+.wallpaper-art{position:relative;display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border-radius:12px;background:radial-gradient(circle,#3ceaff55,#071326 68%)}
+.wallpaper-art:before,.wallpaper-art:after,.wallpaper-art i{content:"";position:absolute;border:2px solid var(--wallpaper-accent);border-radius:50%;box-shadow:0 0 12px var(--wallpaper-accent)}
+.wallpaper-art:before{width:43px;height:43px;opacity:.65}
+.wallpaper-art:after{width:29px;height:29px;border-style:dashed;transform:rotate(35deg)}
+.wallpaper-art i{width:9px;height:9px;background:var(--wallpaper-accent);box-shadow:0 0 15px 4px var(--wallpaper-accent)}
+.wallpaper-choice.nebula{--wallpaper-accent:#bd79ff}.wallpaper-choice.nebula .wallpaper-art{background:radial-gradient(circle,#8d39d655,#120d2b 72%)}
+.wallpaper-choice.solar{--wallpaper-accent:#ffb64d}.wallpaper-choice.solar .wallpaper-art{background:radial-gradient(circle,#ff7b2455,#241006 72%)}
+.wallpaper-choice.aurora{--wallpaper-accent:#51ffc0}.wallpaper-choice.aurora .wallpaper-art{background:radial-gradient(circle,#22c88c55,#061d1d 72%)}
+.wallpaper-choice.ice{--wallpaper-accent:#7adfff}.wallpaper-choice.ice .wallpaper-art{background:radial-gradient(circle,#4d9fff55,#071629 72%)}
+.wallpaper-choice.default{--wallpaper-accent:#59eaff}
+.wallpaper-copy{min-width:0}.wallpaper-copy strong{display:block;font-size:10px;font-weight:950;letter-spacing:.1em}.wallpaper-copy small{display:block;margin-top:5px;color:#9bb1cf;font-size:9px}
+.wallpaper-apply{color:var(--wallpaper-accent);font-size:8px;font-weight:950;letter-spacing:.08em;white-space:nowrap}
+.wallpaper-gallery-foot{margin-top:13px;color:#829abd;font-size:9px;line-height:1.5;text-align:center}
+@media(max-width:360px){.wallpaper-gallery-card{padding:13px}.wallpaper-choice{grid-template-columns:54px minmax(0,1fr) auto;gap:8px}.wallpaper-art{width:54px;height:54px}.wallpaper-apply{font-size:7px}}
+</style>
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -243,6 +269,19 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
     <p class="system-note">Your accent and sound preferences are saved on this device. Reactor atmosphere, background, ship engine and orbit speed remain available in REACTOR LAB.</p>
    </section>
   </section>
+ </section>
+</div>
+<div id="wallpaperGallery" aria-hidden="true">
+ <section class="wallpaper-gallery-card" role="dialog" aria-modal="true" aria-labelledby="wallpaperGalleryTitle">
+  <div class="wallpaper-gallery-head"><div><div class="wallpaper-gallery-kicker">HYPERDRIVE COLLECTION</div><div class="wallpaper-gallery-title" id="wallpaperGalleryTitle">CHOOSE YOUR UNIVERSE</div><div class="wallpaper-gallery-sub">Each wallpaper brings its own reactor palette and atmosphere.</div></div><button id="wallpapersClose" class="wallpaper-gallery-close" aria-label="Close wallpapers">×</button></div>
+  <div class="wallpaper-choices">
+   <button class="wallpaper-choice nebula" data-wallpaper-theme="nebula"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>NEBULA DRIVE</strong><small>Violet plasma • cosmic haze</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice solar" data-wallpaper-theme="solar"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>SOLAR FLARE</strong><small>Gold energy • stellar fire</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice aurora" data-wallpaper-theme="aurora"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>AURORA FLOW</strong><small>Emerald light • deep teal</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice ice" data-wallpaper-theme="ice"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>ICE RUNNER</strong><small>Glacial blue • frozen ion</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice default" data-wallpaper-theme="default"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>CYAN CORE</strong><small>Classic HYPERDRIVE • neon blue</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+  </div>
+  <div class="wallpaper-gallery-foot">Select a theme, preview it, then confirm SET WALLPAPER in Android.</div>
  </section>
 </div>
 <div id="wakeOverlay" aria-hidden="true"><div><div class="wake-core"><div><div class="wake-title" id="wakeMessage">WAKE UP</div><div class="wake-sub">HYPERDRIVE MISSION ALERT</div></div></div><button id="wakeDismiss" type="button">DISMISS ALERT</button></div></div>
@@ -348,7 +387,18 @@ ctx.restore();
  function openSystems(page='mission'){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.querySelectorAll('.system-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.system-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));renderAlarms();renderWorld()}
  function closeSystems(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true')}
  document.getElementById('systemsOpen').addEventListener('click',()=>openSystems('mission'));
- document.getElementById('wallpapersOpen').addEventListener('click',()=>{if(window.HyperdriveNative&&window.HyperdriveNative.openLiveWallpaperPicker){window.HyperdriveNative.openLiveWallpaperPicker()}else{window.alert('Live wallpapers are available in the Android edition.')}});
+ const wallpaperGallery=document.getElementById('wallpaperGallery');
+ function openWallpaperGallery(){wallpaperGallery.classList.add('open');wallpaperGallery.setAttribute('aria-hidden','false')}
+ function closeWallpaperGallery(){wallpaperGallery.classList.remove('open');wallpaperGallery.setAttribute('aria-hidden','true')}
+ document.getElementById('wallpapersOpen').addEventListener('click',openWallpaperGallery);
+ document.getElementById('wallpapersClose').addEventListener('click',closeWallpaperGallery);
+ wallpaperGallery.addEventListener('click',e=>{if(e.target===wallpaperGallery)closeWallpaperGallery()});
+ document.querySelectorAll('[data-wallpaper-theme]').forEach(choice=>choice.addEventListener('click',()=>{
+  const theme=choice.dataset.wallpaperTheme;
+  if(window.HyperdriveNative&&window.HyperdriveNative.applyWallpaperTheme){window.HyperdriveNative.applyWallpaperTheme(theme);closeWallpaperGallery()}
+  else{window.alert('Choose a wallpaper theme in the HYPERDRIVE Android app.');}
+ }));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWallpaperGallery()});
  document.getElementById('systemsClose').addEventListener('click',closeSystems);
  panel.addEventListener('click',e=>{if(e.target===panel)closeSystems()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSystems()});
