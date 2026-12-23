@@ -4,12 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main, hyperdrive-2.0]
-    paths:
-      - "app/**"
-      - "build.gradle"
-      - "settings.gradle"
-      - "gradle.properties"
-      - ".github/workflows/android-apk.yml"
 
 jobs:
   build:
