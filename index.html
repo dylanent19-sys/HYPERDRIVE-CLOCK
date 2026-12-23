@@ -13,6 +13,20 @@
 <style>
 :root{color-scheme:dark;--cyan:#59eaff;--pink:#ff55d9;--violet:#9475ff;--gold:#ffd36a}
 *{box-sizing:border-box}
+#launchSplash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#182b59 0,#0b1230 38%,#030611 78%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#launchSplash.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.splash-core{position:relative;width:142px;height:142px;display:grid;place-items:center}
+.splash-core:before,.splash-core:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(90,232,255,.55);box-shadow:0 0 24px rgba(65,220,255,.22),inset 0 0 22px rgba(65,220,255,.12);animation:splashSpin 3s linear infinite}
+.splash-core:after{inset:13px;border-color:rgba(255,85,217,.55);border-style:dashed;animation:splashSpin 5s linear infinite reverse}
+.splash-glyph{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:2px solid #9cf5ff;background:radial-gradient(circle,#254a78,#09152d 72%);color:#eaffff;font-size:25px;font-weight:950;letter-spacing:-.08em;text-shadow:0 0 16px #58eaff;box-shadow:0 0 30px #36dfff66,inset 0 0 20px #54dfff44}
+.splash-copy{position:absolute;top:calc(50% + 104px);left:0;right:0;text-align:center}
+.splash-name{font-size:15px;font-weight:950;letter-spacing:.42em;padding-left:.42em;color:#e9fbff;text-shadow:0 0 18px #51dcff99}
+.splash-tag{margin-top:10px;font-size:9px;letter-spacing:.28em;color:#91b3dc}
+.splash-loading{width:104px;height:2px;margin:22px auto 0;background:#152748;border-radius:4px;overflow:hidden}
+.splash-loading:after{content:"";display:block;width:42%;height:100%;background:linear-gradient(90deg,#54eaff,#b18aff,#ff62dc);box-shadow:0 0 10px #54eaff;animation:splashLoad 1.35s ease-in-out infinite}
+@keyframes splashSpin{to{transform:rotate(360deg)}}
+@keyframes splashLoad{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#launchSplash,.splash-core:before,.splash-core:after,.splash-loading:after{animation:none;transition:none}}
 html,body{margin:0;min-height:100%;background:#050817;color:#f4fbff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#17204b 0,#0b1030 34%,#050817 72%)}
 #stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -38,6 +52,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
+<div id="launchSplash" role="status" aria-label="Launching Hyperdrive Clock">
+  <div class="splash-core"><div class="splash-glyph">H</div></div>
+  <div class="splash-copy"><div class="splash-name">HYPERDRIVE</div><div class="splash-tag">COSMIC TIME ENGINE</div><div class="splash-loading"></div></div>
+</div>
 <main class="shell">
   <header style="text-align:center"><div class="brand">HYPERDRIVE</div><div class="sub">COSMIC TIME ENGINE</div></header>
   <section class="clock-wrap" aria-label="Live cosmic clock">
@@ -143,6 +161,9 @@ ctx.restore();
 function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 $('formatToggle').addEventListener('click',()=>{use24=!use24});
 const clockWrap=document.querySelector('.clock-wrap');clockWrap.classList.add('starting');setTimeout(()=>clockWrap.classList.remove('starting'),2500);
+const launchSplash=document.getElementById('launchSplash');
+window.setTimeout(()=>launchSplash.classList.add('dismiss'),1650);
+window.setTimeout(()=>launchSplash.remove(),2350);
 addEventListener('resize',resize);resize();tick();
 })();
 </script>
