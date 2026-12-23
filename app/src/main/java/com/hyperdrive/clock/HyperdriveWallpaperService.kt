@@ -145,14 +145,14 @@ class HyperdriveWallpaperService : WallpaperService() {
             val accent = try { Color.parseColor(accentHex) } catch (_: Exception) { Color.rgb(89, 234, 255) }
 
             // Theme collection changes the overall palette while retaining the live time-of-day mood.
-            val themeShift = when (wallpaperTheme) {
+            val galleryShift = when (wallpaperTheme) {
                 "nebula" -> 52f
                 "solar" -> -178f
                 "aurora" -> -68f
                 "ice" -> -20f
                 else -> 0f
             }
-            val themeSaturation = when (wallpaperTheme) {
+            val themeShift = galleryShift + when (reactorTheme) { "violet" -> 48f; "sunrise" -> 112f; "emerald" -> 205f; "ice" -> -12f; else -> 0f }\n            val themeSaturation = when (wallpaperTheme) {
                 "nebula" -> 1.08f
                 "solar" -> 1.12f
                 "aurora" -> 1.08f
@@ -353,7 +353,7 @@ class HyperdriveWallpaperService : WallpaperService() {
             }
 
             // Full game-style interceptor: triple ion exhaust, nacelles, swept wings, hull and cockpit.
-            val shipAngle = elapsed * .00034 * orbitSpeed / 2.25f - Math.PI / 2.0
+            val shipAngle = elapsed * .001 * orbitSpeed - Math.PI / 2.0
             val shipX = cx + cos(shipAngle).toFloat() * radius * .88f
             val shipY = cy + sin(shipAngle).toFloat() * radius * .88f
             canvas.save()
@@ -563,7 +563,7 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.shader = null
 
             // Main-screen digital readout, including the AM/PM/24H line and date.
-            val use24 = DateFormat.is24HourFormat(applicationContext)
+            val use24 = if (prefs.contains("use24")) prefs.getBoolean("use24", false) else DateFormat.is24HourFormat(applicationContext)
             val timePattern = if (use24) "HH:mm" else "h:mm"
             val timeText = SimpleDateFormat(timePattern, Locale.getDefault()).format(date)
             val ampmText = if (use24) "24H" else if (hour >= 12) "P M" else "A M"
@@ -572,19 +572,19 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.typeface = Typeface.create("sans-serif", Typeface.BLACK)
             paint.textAlign = Paint.Align.CENTER
             paint.color = Color.WHITE
-            paint.textSize = min(w * .112f, radius * .235f)
+            paint.textSize = min(w * .08f, radius * .18f)
             paint.setShadowLayer(4f, 0f, 2f, Color.BLACK)
-            canvas.drawText(timeText, cx, cy - radius * .015f, paint)
+            canvas.drawText(timeText, cx, cy + radius * .01f, paint)
             paint.clearShadowLayer()
-            paint.textSize = min(w * .026f, 14f)
+            paint.textSize = w * .026f
             paint.color = Color.rgb(170, 245, 255)
             paint.setShadowLayer(12f, 0f, 0f, hsv(190f + themeShift))
-            canvas.drawText(ampmText, cx, cy + radius * .095f, paint)
+            canvas.drawText(ampmText, cx, cy + radius * .035f, paint)
             paint.clearShadowLayer()
-            paint.textSize = min(w * .023f, 12f)
+            paint.textSize = w * .023f
             paint.color = Color.rgb(240, 247, 255)
             paint.setShadowLayer(4f, 0f, 2f, Color.BLACK)
-            canvas.drawText(dateText, cx, cy + radius * .155f, paint)
+            canvas.drawText(dateText, cx, cy + radius * .075f, paint)
             paint.clearShadowLayer()
 
             // Same header, caption and three footer modules as the home clock.
@@ -602,7 +602,7 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.color = Color.rgb(124, 154, 203)
             canvas.drawText("LOCAL ORBIT  •  LIVE SYSTEM TIME", cx, cy + radius * .78f, paint)
 
-            val footerY = h * .885f
+            val footerY = h * .91f
             val boxW = min(w * .285f, 170f)
             val boxH = min(h * .07f, 68f)
             val gap = w * .018f
@@ -625,10 +625,10 @@ class HyperdriveWallpaperService : WallpaperService() {
                 canvas.drawRoundRect(rect, 15f, 15f, paint)
                 paint.style = Paint.Style.FILL
                 paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
-                paint.textSize = min(w * .023f, 13f)
+                paint.textSize = w * .023f
                 paint.color = Color.rgb(223, 250, 255)
                 canvas.drawText(labels[i], rect.centerX(), rect.centerY() - 2f, paint)
-                paint.textSize = min(w * .019f, 11f)
+                paint.textSize = w * .019f
                 paint.color = Color.rgb(105, 223, 255)
                 canvas.drawText(values[i], rect.centerX(), rect.centerY() + 14f, paint)
                 if (i == 2) {
