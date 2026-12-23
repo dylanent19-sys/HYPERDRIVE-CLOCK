@@ -153,7 +153,15 @@ class HyperdriveWallpaperService : WallpaperService() {
                 "ice" -> -20f
                 else -> 0f
             }
-            val themeShift = galleryShift + when (reactorTheme) { "violet" -> 48f; "sunrise" -> 112f; "emerald" -> 205f; "ice" -> -12f; else -> 0f }\n            val themeSaturation = when (wallpaperTheme) {
+            val reactorThemeShift = when (reactorTheme) {
+                "violet" -> 48f
+                "sunrise" -> 112f
+                "emerald" -> 205f
+                "ice" -> -12f
+                else -> 0f
+            }
+            val themeShift = galleryShift + reactorThemeShift
+            val themeSaturation = when (wallpaperTheme) {
                 "nebula" -> 1.08f
                 "solar" -> 1.12f
                 "aurora" -> 1.08f
