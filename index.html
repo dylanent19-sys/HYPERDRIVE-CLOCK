@@ -76,30 +76,37 @@ for(let i=0;i<3;i++){const a=-now*.00034+i*Math.PI*2/3,x=c+Math.cos(a)*(ir+R*.01
 // Time arcs occupy the reactor rails: seconds outside, minutes and hours inside.
 arc(c,R*.88,-Math.PI/2,sa,3.2,'#61edff',13);arc(c,R*.68,-Math.PI/2,ma,4.5,'#ff5cdb',13);arc(c,R*.59,-Math.PI/2,ha,5.5,'#a78aff',12);
 for(const [a,rr,col] of [[sa,R*.88,'#eaffff'],[ma,R*.68,'#ff75df'],[ha,R*.59,'#a78aff']]){const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;ctx.beginPath();ctx.arc(x,y,R*.018,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0}
-// Hour-reactive HYPERDRIVE ship: its hull and ion wake shift palette every new hour.
-const hourPalette=['#59eaff','#ff62d8','#a58aff','#6dffb1','#ffc45f','#ff6b78','#67a8ff','#d58bff','#5fffe0','#ff9c59','#a9ed62','#f28bff'];
+// HYPERDRIVE interceptor craft: a recognizable forward-facing spacecraft, not a clock hand.
+const hourPalette=['#55eaff','#70a9ff','#9a83ff','#50f0d0','#8bdcff','#b49aff','#49d9ff','#7ba8ff','#68f5e2','#a5baff','#66d5ff','#c09aff'];
 const shipColor=hourPalette[d.getHours()%hourPalette.length],shipAngle=sa,shipX=c+Math.cos(shipAngle)*R,shipY=c+Math.sin(shipAngle)*R;
-// Tapered ion tail follows the same circular orbit, fading behind the ship.
-ctx.save();ctx.lineCap='round';for(let j=0;j<22;j++){const t0=j/22,t1=(j+1)/22,ang0=shipAngle-.34*(1-t0),ang1=shipAngle-.34*(1-t1),rad=R*(1+.018*Math.sin(t0*Math.PI)),x0=c+Math.cos(ang0)*rad,y0=c+Math.sin(ang0)*rad,x1=c+Math.cos(ang1)*rad,y1=c+Math.sin(ang1)*rad;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.strokeStyle=shipColor;ctx.globalAlpha=(t0*.72+.08)*(1-t0*.35);ctx.lineWidth=R*(.007+.018*t0);ctx.shadowColor=shipColor;ctx.shadowBlur=16+22*t0;ctx.stroke()}ctx.globalAlpha=1;ctx.shadowBlur=0;
-// Soft exhaust plume extends behind the spacecraft.
-const tailX=c+Math.cos(shipAngle-.38)*R,tailY=c+Math.sin(shipAngle-.38)*R,plume=ctx.createRadialGradient(tailX,tailY,0,tailX,tailY,R*.085);plume.addColorStop(0,shipColor+'bb');plume.addColorStop(.45,shipColor+'55');plume.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=plume;ctx.beginPath();ctx.arc(tailX,tailY,R*.085,0,Math.PI*2);ctx.fill();
-// Detailed mini ship with bright canopy, swept wings and matching hour colour.
-ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI/2);ctx.scale(1.58,1.58);
-// Cast shadow and layered lower hull create a visible 3D thickness.
-ctx.save();ctx.translate(0,4);ctx.fillStyle='#030817';ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-R*.082);ctx.lineTo(R*.066,R*.048);ctx.lineTo(R*.018,R*.034);ctx.lineTo(0,R*.057);ctx.lineTo(-R*.018,R*.034);ctx.lineTo(-R*.066,R*.048);ctx.closePath();ctx.fill();ctx.restore();
-// Bright ion engine pods and wing undersides.
-ctx.shadowColor=shipColor;ctx.shadowBlur=22;ctx.fillStyle=shipColor;ctx.beginPath();ctx.ellipse(-R*.039,R*.025,R*.012,R*.025,-.35,0,Math.PI*2);ctx.ellipse(R*.039,R*.025,R*.012,R*.025,.35,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-// Main hull with a multi-stop metallic highlight.
-const hull=ctx.createLinearGradient(-R*.06,-R*.07,R*.06,R*.065);hull.addColorStop(0,'#ffffff');hull.addColorStop(.16,'#d9faff');hull.addColorStop(.32,shipColor);hull.addColorStop(.58,'#7198c9');hull.addColorStop(.82,'#263d69');hull.addColorStop(1,'#09142b');
-ctx.fillStyle=hull;ctx.strokeStyle='#f4fdff';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(0,-R*.09);ctx.lineTo(R*.067,R*.047);ctx.lineTo(R*.018,R*.027);ctx.lineTo(0,R*.055);ctx.lineTo(-R*.018,R*.027);ctx.lineTo(-R*.067,R*.047);ctx.closePath();ctx.fill();ctx.stroke();
-// Raised wing panels, engraved panel lines and bright leading edges.
-ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(0,-R*.066);ctx.lineTo(R*.052,R*.04);ctx.lineTo(R*.014,R*.018);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,-R*.066);ctx.lineTo(-R*.052,R*.04);ctx.lineTo(-R*.014,R*.018);ctx.closePath();ctx.fill();
-ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-R*.046,R*.032);ctx.lineTo(-R*.012,R*.012);ctx.moveTo(R*.046,R*.032);ctx.lineTo(R*.012,R*.012);ctx.stroke();
-// Glass cockpit with a cool specular highlight.
-const glass=ctx.createLinearGradient(-R*.015,-R*.045,R*.018,R*.012);glass.addColorStop(0,'#ffffff');glass.addColorStop(.25,'#c8faff');glass.addColorStop(.55,'#54cfff');glass.addColorStop(1,'#153b70');ctx.fillStyle=glass;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-R*.018,R*.014,R*.029,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-ctx.shadowColor=shipColor;ctx.shadowBlur=28;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-R*.083,R*.008,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-// Outer energy aura keeps the spacecraft legible at phone size.
-ctx.strokeStyle=shipColor;ctx.globalAlpha=.7;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,R*.078,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.restore();
+// Long, layered ion wake follows the actual flight path behind the craft.
+ctx.save();ctx.lineCap='round';
+for(let j=0;j<30;j++){const t0=j/30,t1=(j+1)/30,ang0=shipAngle-.52*(1-t0),ang1=shipAngle-.52*(1-t1),rad=R*(1+.012*Math.sin(t0*Math.PI)),x0=c+Math.cos(ang0)*rad,y0=c+Math.sin(ang0)*rad,x1=c+Math.cos(ang1)*rad,y1=c+Math.sin(ang1)*rad;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.strokeStyle=shipColor;ctx.globalAlpha=(.035+.58*t0)*(1-t0*.28);ctx.lineWidth=R*(.004+.024*t0);ctx.shadowColor=shipColor;ctx.shadowBlur=10+24*t0;ctx.stroke()}
+ctx.globalAlpha=1;ctx.shadowBlur=0;
+// Twin exhaust jets flare behind the ship along its direction of travel.
+const exhaustX=shipX-Math.sin(shipAngle)*R*.10,exhaustY=shipY+Math.cos(shipAngle)*R*.10;
+const plume=ctx.createRadialGradient(exhaustX,exhaustY,0,exhaustX,exhaustY,R*.11);plume.addColorStop(0,'#ffffffdd');plume.addColorStop(.18,shipColor+'dd');plume.addColorStop(.52,shipColor+'66');plume.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=plume;ctx.beginPath();ctx.arc(exhaustX,exhaustY,R*.11,0,Math.PI*2);ctx.fill();
+ctx.translate(shipX,shipY);
+// Tangent orientation: the pointed nose faces forward along the orbit.
+ctx.rotate(shipAngle+Math.PI);ctx.scale(1.72,1.72);
+// Deep cast shadow gives the ship a raised, solid silhouette.
+ctx.save();ctx.translate(0,5);ctx.fillStyle='#020817';ctx.shadowColor='#000';ctx.shadowBlur=15;ctx.beginPath();ctx.moveTo(0,-R*.105);ctx.lineTo(R*.115,R*.035);ctx.lineTo(R*.071,R*.025);ctx.lineTo(R*.045,R*.073);ctx.lineTo(R*.018,R*.048);ctx.lineTo(0,R*.075);ctx.lineTo(-R*.018,R*.048);ctx.lineTo(-R*.045,R*.073);ctx.lineTo(-R*.071,R*.025);ctx.lineTo(-R*.115,R*.035);ctx.closePath();ctx.fill();ctx.restore();
+// Twin engine nacelles and bright rear exhaust cores.
+for(const side of [-1,1]){ctx.fillStyle='#172c4a';ctx.strokeStyle='#a8eaff';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(side*R*.038,R*.006);ctx.lineTo(side*R*.073,R*.018);ctx.lineTo(side*R*.066,R*.079);ctx.lineTo(side*R*.035,R*.061);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowColor=shipColor;ctx.shadowBlur=22;ctx.fillStyle=shipColor;ctx.beginPath();ctx.ellipse(side*R*.052,R*.074,R*.009,R*.024,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+// Wide swept delta wings make the silhouette unmistakably a spacecraft.
+const wing=ctx.createLinearGradient(-R*.12,-R*.03,R*.12,R*.08);wing.addColorStop(0,'#e8f7ff');wing.addColorStop(.22,'#6c8eae');wing.addColorStop(.52,'#263e60');wing.addColorStop(.8,'#759bbd');wing.addColorStop(1,'#dff8ff');
+ctx.fillStyle=wing;ctx.strokeStyle='#d9f7ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-R*.065);ctx.lineTo(R*.125,R*.038);ctx.lineTo(R*.073,R*.029);ctx.lineTo(R*.043,R*.078);ctx.lineTo(0,R*.046);ctx.lineTo(-R*.043,R*.078);ctx.lineTo(-R*.073,R*.029);ctx.lineTo(-R*.125,R*.038);ctx.closePath();ctx.fill();ctx.stroke();
+// Central raised fuselage with a sharp forward nose and sculpted metallic facets.
+const hull=ctx.createLinearGradient(-R*.04,-R*.10,R*.045,R*.08);hull.addColorStop(0,'#ffffff');hull.addColorStop(.16,'#b9d5e8');hull.addColorStop(.34,'#526f91');hull.addColorStop(.52,'#172d4d');hull.addColorStop(.72,'#7598b8');hull.addColorStop(1,'#e8faff');
+ctx.fillStyle=hull;ctx.strokeStyle='#f1fcff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-R*.112);ctx.lineTo(R*.043,R*.052);ctx.lineTo(R*.014,R*.039);ctx.lineTo(0,R*.072);ctx.lineTo(-R*.014,R*.039);ctx.lineTo(-R*.043,R*.052);ctx.closePath();ctx.fill();ctx.stroke();
+// Coloured leading-edge strips retain the hourly identity without rainbow body paint.
+ctx.strokeStyle=shipColor;ctx.shadowColor=shipColor;ctx.shadowBlur=12;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-R*.112,R*.034);ctx.lineTo(-R*.044,R*.012);ctx.moveTo(R*.112,R*.034);ctx.lineTo(R*.044,R*.012);ctx.stroke();ctx.shadowBlur=0;
+// Recessed cockpit canopy, forward sensor and fine hull detailing.
+const glass=ctx.createLinearGradient(-R*.018,-R*.075,R*.018,-R*.012);glass.addColorStop(0,'#ffffff');glass.addColorStop(.25,'#b9f5ff');glass.addColorStop(.62,'#2678a8');glass.addColorStop(1,'#071b38');ctx.fillStyle=glass;ctx.strokeStyle='#e9fcff';ctx.lineWidth=1.1;ctx.beginPath();ctx.ellipse(0,-R*.045,R*.017,R*.034,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ctx.fillStyle='#ffffff';ctx.shadowColor=shipColor;ctx.shadowBlur=18;ctx.beginPath();ctx.arc(0,-R*.105,R*.007,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ctx.strokeStyle='rgba(210,242,255,.55)';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-R*.028,R*.018);ctx.lineTo(-R*.012,R*.034);ctx.moveTo(R*.028,R*.018);ctx.lineTo(R*.012,R*.034);ctx.stroke();
+// Subtle energy field, not a circular clock-hand marker.
+ctx.strokeStyle=shipColor;ctx.globalAlpha=.48;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,R*.13,R*.105,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.restore();
 // Reactor core behind the live digital readout.
 const core=ctx.createRadialGradient(c-R*.12,c-R*.14,R*.015,c,c,R*.37);core.addColorStop(0,'#263f70');core.addColorStop(.62,'#14294c');core.addColorStop(1,'#071126');ctx.fillStyle=core;ctx.beginPath();ctx.arc(c,c,R*.365,0,Math.PI*2);ctx.fill();arc(c,R*.365,0,Math.PI*2,1.5,'rgba(145,230,255,.62)',12);
 }
