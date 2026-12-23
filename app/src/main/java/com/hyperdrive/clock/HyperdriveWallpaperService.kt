@@ -30,6 +30,8 @@ import kotlin.math.sin
  * HYPERDRIVE reactor, not a simplified alternate illustration.
  */
 class HyperdriveWallpaperService : WallpaperService() {
+    private data class Star(val x: Float, val y: Float, val radius: Float, val alpha: Float, val phase: Float)
+
     override fun onCreateEngine(): Engine = ReactorEngine()
 
     private inner class ReactorEngine : Engine() {
@@ -51,7 +53,6 @@ class HyperdriveWallpaperService : WallpaperService() {
             val phase = (i * 2.399963).toFloat()
             Star(x, y, radius, alpha, phase)
         }
-        private data class Star(val x: Float, val y: Float, val radius: Float, val alpha: Float, val phase: Float)
 
         private val drawRunner = object : Runnable {
             override fun run() {
