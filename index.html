@@ -69,6 +69,17 @@ header{position:relative;width:min(100%,440px)}
 .system-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .system-row>*{flex:1}
 .system-note{margin-top:12px;color:#91a9ce;font-size:11px;line-height:1.5}
+body[data-bg="nebula"]{background:radial-gradient(ellipse at 24% 35%,#3b1c62 0,transparent 42%),radial-gradient(ellipse at 76% 62%,#123d68 0,transparent 44%),#050817}
+body[data-bg="aurora"]{background:radial-gradient(ellipse at 50% 5%,#124b55 0,transparent 48%),radial-gradient(ellipse at 20% 80%,#26336b 0,transparent 45%),#030a18}
+body[data-bg="void"]{background:radial-gradient(ellipse at 50% 45%,#101729 0,#03050c 70%)}
+#wakeOverlay{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;background:radial-gradient(circle,#1a3b65ee,#030611f5 72%);text-align:center;backdrop-filter:blur(12px)}
+#wakeOverlay.show{display:grid;animation:wakePulse 1.2s ease-in-out infinite alternate}
+.wake-core{width:min(78vw,300px);aspect-ratio:1;border:2px solid #6deaff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px #48dfff88,inset 0 0 35px #48dfff44}
+.wake-title{font-size:clamp(22px,7vw,34px);font-weight:950;letter-spacing:.12em;color:#f2fcff;text-shadow:0 0 20px #59eaff}
+.wake-sub{margin-top:12px;color:#a9c8e8;font-size:11px;letter-spacing:.18em}
+#wakeDismiss{margin-top:28px;min-height:50px;padding:12px 25px;border:1px solid #8cf3ff;border-radius:13px;background:#14375a;color:#fff;font-weight:950;letter-spacing:.15em}
+@keyframes wakePulse{from{filter:brightness(.82)}to{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){#wakeOverlay.show{animation:none}}
 .system-list{display:grid;gap:8px;margin-top:12px}
 .system-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid #385274;border-radius:12px;background:#0b1730;color:#eaf7ff;font-size:12px}
 .system-item small{display:block;color:#91aed2;margin-top:4px}
@@ -118,7 +129,7 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
   <section class="system-page active" id="page-alarm">
    <label class="system-label" for="alarmTime">SET ALARM TIME</label><input class="system-input" id="alarmTime" type="time" value="07:00">
    <label class="system-label" for="alarmLabel">MISSION LABEL</label><input class="system-input" id="alarmLabel" maxlength="32" placeholder="Morning launch">
-   <div class="system-row"><button class="system-action" id="addAlarm">ARM ALARM</button><button class="system-action secondary" id="testAlarm">TEST SOUND</button></div>
+   <div class="system-row"><button class="system-action" id="addAlarm">ARM ALARM</button><button class="system-action secondary" id="testAlarm">TEST SOUND</button></div><div class="system-row"><button class="system-action secondary" id="enableNotifications">ENABLE NOTIFICATIONS</button></div>
    <div class="system-list" id="alarmList"></div>
    <p class="system-note">Alarms sound while HYPERDRIVE is open and active. Android may suspend browser alarms when the app is closed or the phone restricts background activity. Keep the app open for dependable alerts.</p>
   </section>
@@ -144,13 +155,17 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
     <button class="theme-choice" data-theme-choice="emerald">EMERALD DRIVE</button>
     <button class="theme-choice" data-theme-choice="ice">GLACIAL ION</button>
    </div>
+   <label class="system-label" for="backgroundChoice">COSMIC BACKGROUND</label><select class="system-select" id="backgroundChoice"><option value="deep">DEEP SPACE</option><option value="nebula">NEBULA CLOUD</option><option value="aurora">AURORA FIELD</option><option value="void">DARK VOID</option></select>
+   <label class="system-label" for="shipEffectChoice">SPACESHIP ENGINE EFFECT</label><select class="system-select" id="shipEffectChoice"><option value="ion">ION STREAM • CYAN</option><option value="plasma">PLASMA • MAGENTA</option><option value="solar">SOLAR • GOLD</option><option value="ghost">GHOST • ICE BLUE</option></select>
+   <label class="system-label" for="shipSpeedChoice">ORBIT SPEED <span id="shipSpeedLabel">2.25×</span></label><input class="system-input" id="shipSpeedChoice" type="range" min="1.2" max="4.5" step="0.15" value="2.25">
   </section>
  </section>
 </div>
+<div id="wakeOverlay" aria-hidden="true"><div><div class="wake-core"><div><div class="wake-title" id="wakeMessage">WAKE UP</div><div class="wake-sub">HYPERDRIVE MISSION ALERT</div></div></div><button id="wakeDismiss" type="button">DISMISS ALERT</button></div></div>
 <script>
 (()=>{'use strict';
 const dial=document.getElementById('dial'),ctx=dial.getContext('2d'),stars=document.getElementById('stars'),sctx=stars.getContext('2d');
-const $=id=>document.getElementById(id);let w=0,h=0,dpr=1,starDots=[],shipPhase=-Math.PI/2,shipLast=0,use24=false;
+const $=id=>document.getElementById(id);let w=0,h=0,dpr=1,starDots=[],shipPhase=-Math.PI/2,shipLast=0,use24=false,shipSpeed=2.25,shipEffect='ion';
 function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=dial.getBoundingClientRect();w=r.width;h=r.height;dial.width=Math.round(w*dpr);dial.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars.width=Math.round(innerWidth*dpr);stars.height=Math.round(innerHeight*dpr);sctx.setTransform(dpr,0,0,dpr,0,0);starDots=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.2,a:Math.random()*.65+.15,p:Math.random()*6.28}));drawStars(0)}
 function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}
  // Rare, soft shooting stars stay in the outer background, away from the clock face.
@@ -184,15 +199,15 @@ arc(c,R*.88,-Math.PI/2,sa,3.2,'#61edff',13);arc(c,R*.68,-Math.PI/2,ma,4.5,'#ff5c
 for(const [a,rr,col] of [[sa,R*.88,'#eaffff'],[ma,R*.68,'#ff75df'],[ha,R*.59,'#a78aff']]){const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;ctx.beginPath();ctx.arc(x,y,R*.018,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0}
 // HYPERDRIVE interceptor: faster independent orbit, with the game's signature coloured exhaust.
 const hourPalette=['#00e5ff','#a78bfa','#ffd166','#ff5bd6','#37baff','#ff8a4c','#5ffff0','#c084fc','#ff3860','#67e8f9','#7cff6b','#ffdf70'];
-const shipColor=hourPalette[d.getHours()%hourPalette.length];
+const shipColor=({plasma:'#ff55d9',solar:'#ffd166',ghost:'#9eeeff'})[shipEffect]||hourPalette[d.getHours()%hourPalette.length];
 const frameDelta=shipLast?Math.min((now-shipLast)/1000,.05):0;shipLast=now;
-shipPhase=(shipPhase+frameDelta*2.25)%(Math.PI*2);
+shipPhase=(shipPhase+frameDelta*shipSpeed)%(Math.PI*2);
 const shipAngle=shipPhase,shipX=c+Math.cos(shipAngle)*R*.88,shipY=c+Math.sin(shipAngle)*R*.88;
 // Position follows the orbit; nose points along its forward tangent.
 ctx.save();ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI);ctx.scale(1.42,1.42);
 const pulse=.72+.28*Math.sin(now*.012),engineFlare=1+.22*Math.max(0,Math.sin(now*.004));
 // Signature game-style main flame: bright at the nozzle, coloured and tapered as it fades.
-const plumeLength=R*.31*engineFlare,plume=ctx.createLinearGradient(0,R*.055,0,R*.055+plumeLength);
+const trailFactor=shipEffect==='ghost'?.48:shipEffect==='solar'?.82:shipEffect==='plasma'?1.12:1,plumeLength=R*.31*engineFlare*trailFactor,plume=ctx.createLinearGradient(0,R*.055,0,R*.055+plumeLength);
 plume.addColorStop(0,'rgba(255,255,255,'+(.95*pulse)+')');plume.addColorStop(.16,shipColor+'ee');plume.addColorStop(.43,shipColor+'aa');plume.addColorStop(1,shipColor+'00');
 ctx.shadowColor=shipColor;ctx.shadowBlur=22;ctx.fillStyle=plume;ctx.beginPath();ctx.moveTo(-R*.018,R*.052);ctx.quadraticCurveTo(-R*.03,R*.13,0,R*.055+plumeLength);ctx.quadraticCurveTo(R*.03,R*.13,R*.018,R*.052);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
 // Twin side-ion ribbons, matching the game ship's coloured tail fins.
@@ -254,11 +269,12 @@ ctx.restore();
  document.querySelectorAll('.system-tab').forEach(b=>b.addEventListener('click',()=>openSystems(b.dataset.page)));
  function renderAlarms(){const host=document.getElementById('alarmList');host.innerHTML='';if(!alarms.length){host.innerHTML='<div class="system-note">NO ALARMS ARMED YET.</div>';return}alarms.forEach(a=>{const item=document.createElement('div');item.className='system-item';const info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=a.time;info.querySelector('small').textContent=(a.label||'Hyperdrive alarm')+' • '+(a.enabled?'ARMED':'PAUSED');const toggle=document.createElement('button');toggle.className='system-action secondary';toggle.textContent=a.enabled?'PAUSE':'ENABLE';toggle.addEventListener('click',()=>{a.enabled=!a.enabled;saveAlarms();renderAlarms()});const remove=document.createElement('button');remove.className='system-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove alarm');remove.addEventListener('click',()=>{alarms=alarms.filter(x=>x.id!==a.id);saveAlarms();renderAlarms()});item.append(info,toggle,remove);host.append(item)})}
  document.getElementById('addAlarm').addEventListener('click',()=>{const time=document.getElementById('alarmTime').value;if(!time){document.getElementById('alarmTime').focus();return}alarms.push({id:Date.now()+Math.random(),time,label:document.getElementById('alarmLabel').value.trim(),enabled:true,lastFired:''});saveAlarms();renderAlarms()});
- document.getElementById('testAlarm').addEventListener('click',()=>{playChime();vibrate()});
- function checkAlarms(){const d=new Date(),now=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'),day=d.toDateString();alarms.forEach(a=>{if(a.enabled&&a.time===now&&a.lastFired!==day){a.lastFired=day;playChime();vibrate();const label=a.label||'Hyperdrive alarm';document.getElementById('timerStatus').textContent='ALARM: '+label;if('Notification'in window&&Notification.permission==='granted'){try{new Notification('HYPERDRIVE ALARM',{body:label})}catch(_){}}}});saveAlarms()}
- document.getElementById('timerStart').addEventListener('click',()=>{if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());timerRunning=false;document.getElementById('timerStart').textContent='RESUME';document.getElementById('timerStatus').textContent='COUNTDOWN PAUSED'}else{if(timerRemaining<=0){const m=Math.max(0,Math.min(999,Number(document.getElementById('timerMinutes').value)||0)),s=Math.max(0,Math.min(59,Number(document.getElementById('timerSeconds').value)||0));timerRemaining=(m*60+s)*1000}if(timerRemaining<=0)return;timerEnds=Date.now()+timerRemaining;timerRunning=true;document.getElementById('timerStart').textContent='PAUSE';document.getElementById('timerStatus').textContent='MISSION IN PROGRESS'}}});
+ document.getElementById('testAlarm').addEventListener('click',()=>{playChime();vibrate();showWakeEffect('ALARM TEST')});
+ document.getElementById('enableNotifications').addEventListener('click',async()=>{if(!('Notification'in window)){document.getElementById('timerStatus').textContent='NOTIFICATIONS NOT SUPPORTED';return}try{const p=await Notification.requestPermission();document.getElementById('timerStatus').textContent=p==='granted'?'NOTIFICATIONS ENABLED': 'NOTIFICATION PERMISSION: '+p}catch(_){document.getElementById('timerStatus').textContent='NOTIFICATION PERMISSION UNAVAILABLE'}});
+ function checkAlarms(){const d=new Date(),now=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'),day=d.toDateString();alarms.forEach(a=>{if(a.enabled&&a.time===now&&a.lastFired!==day){a.lastFired=day;playChime();vibrate();const label=a.label||'Hyperdrive alarm';document.getElementById('timerStatus').textContent='ALARM: '+label;showWakeEffect(label);if('Notification'in window&&Notification.permission==='granted'){try{new Notification('HYPERDRIVE ALARM',{body:label})}catch(_){}}}});saveAlarms()}
+ document.getElementById('timerStart').addEventListener('click',()=>{if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());timerRunning=false;document.getElementById('timerStart').textContent='RESUME';document.getElementById('timerStatus').textContent='COUNTDOWN PAUSED'}else{if(timerRemaining<=0){const m=Math.max(0,Math.min(999,Number(document.getElementById('timerMinutes').value)||0)),s=Math.max(0,Math.min(59,Number(document.getElementById('timerSeconds').value)||0));timerRemaining=(m*60+s)*1000}if(timerRemaining<=0)return;timerEnds=Date.now()+timerRemaining;timerRunning=true;document.getElementById('timerStart').textContent='PAUSE';document.getElementById('timerStatus').textContent='MISSION IN PROGRESS'}});
  document.getElementById('timerReset').addEventListener('click',()=>{timerRunning=false;timerRemaining=(Math.max(0,Number(document.getElementById('timerMinutes').value)||0)*60+Math.max(0,Number(document.getElementById('timerSeconds').value)||0))*1000;document.getElementById('timerStart').textContent='START';document.getElementById('timerStatus').textContent='COUNTDOWN READY';updateTimer()});
- function updateTimer(){if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());if(timerRemaining===0){timerRunning=false;playChime();vibrate();document.getElementById('timerStart').textContent='START';document.getElementById('timerStatus').textContent='MISSION COMPLETE • TIMER FINISHED'}}const total=Math.ceil(timerRemaining/1000),m=Math.floor(total/60),s=total%60;document.getElementById('timerReadout').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+ function updateTimer(){if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());if(timerRemaining===0){timerRunning=false;playChime();vibrate();document.getElementById('timerStart').textContent='START';document.getElementById('timerStatus').textContent='MISSION COMPLETE • TIMER FINISHED';showWakeEffect('MISSION COMPLETE')}}const total=Math.ceil(timerRemaining/1000),m=Math.floor(total/60),s=total%60;document.getElementById('timerReadout').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
  function updateStopwatch(){const ms=stopwatchBase+(stopwatchRunning?Date.now()-stopwatchStarted:0),hund=Math.floor(ms%1000/10),total=Math.floor(ms/1000),m=Math.floor(total/60),s=total%60;document.getElementById('stopwatchReadout').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(hund).padStart(2,'0')}
  document.getElementById('stopwatchStart').addEventListener('click',()=>{stopwatchRunning=!stopwatchRunning;if(stopwatchRunning)stopwatchStarted=Date.now();else stopwatchBase+=Date.now()-stopwatchStarted;document.getElementById('stopwatchStart').textContent=stopwatchRunning?'PAUSE':'RESUME';updateStopwatch()});
  document.getElementById('stopwatchLap').addEventListener('click',()=>{if(!stopwatchRunning)return;const ms=stopwatchBase+Date.now()-stopwatchStarted;laps.unshift(ms);const host=document.getElementById('lapList');const total=Math.floor(ms/1000),m=Math.floor(total/60),s=total%60;const item=document.createElement('div');item.className='system-item';item.textContent='LAP '+laps.length+' — '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(Math.floor(ms%1000/10)).padStart(2,'0');host.prepend(item)});
@@ -267,7 +283,18 @@ ctx.restore();
  function renderWorld(){const host=document.getElementById('worldClocks');host.innerHTML='';const d=new Date();cities.forEach(([name,zone])=>{const card=document.createElement('div');card.className='city-card';const nm=document.createElement('div');nm.className='city-name';nm.textContent=name;const tm=document.createElement('div');tm.className='city-time';tm.dataset.zone=zone;tm.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!use24,timeZone:zone}).format(d);card.append(nm,tm);host.append(card)})}
  function updateWorld(){document.querySelectorAll('.city-time').forEach(el=>{el.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!use24,timeZone:el.dataset.zone}).format(new Date())})}
  function setTheme(theme){document.body.dataset.theme=theme==='default'?'':theme;try{localStorage.setItem('hyperdrive-theme',theme)}catch(_){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme))}
+ const wakeOverlay=document.getElementById('wakeOverlay');function showWakeEffect(label){document.getElementById('wakeMessage').textContent=label;wakeOverlay.classList.add('show');wakeOverlay.setAttribute('aria-hidden','false')}
+ document.getElementById('wakeDismiss').addEventListener('click',()=>{wakeOverlay.classList.remove('show');wakeOverlay.setAttribute('aria-hidden','true')});
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
+ function setBackground(value){document.body.dataset.bg=value==='deep'?'':value;try{localStorage.setItem('hyperdrive-background',value)}catch(_){}}
+ function setShipEffect(value){shipEffect=value;try{localStorage.setItem('hyperdrive-ship-effect',value)}catch(_){}}
+ const backgroundChoice=document.getElementById('backgroundChoice'),shipEffectChoice=document.getElementById('shipEffectChoice'),shipSpeedChoice=document.getElementById('shipSpeedChoice');
+ try{backgroundChoice.value=localStorage.getItem('hyperdrive-background')||'deep';shipEffectChoice.value=localStorage.getItem('hyperdrive-ship-effect')||'ion'}catch(_){}
+ setBackground(backgroundChoice.value);setShipEffect(shipEffectChoice.value);
+ backgroundChoice.addEventListener('change',()=>setBackground(backgroundChoice.value));shipEffectChoice.addEventListener('change',()=>setShipEffect(shipEffectChoice.value));
+ try{shipSpeed=Number(localStorage.getItem('hyperdrive-ship-speed'))||2.25}catch(_){}
+ shipSpeedChoice.value=String(shipSpeed);document.getElementById('shipSpeedLabel').textContent=shipSpeed.toFixed(2)+'×';
+ shipSpeedChoice.addEventListener('input',()=>{shipSpeed=Number(shipSpeedChoice.value);document.getElementById('shipSpeedLabel').textContent=shipSpeed.toFixed(2)+'×';try{localStorage.setItem('hyperdrive-ship-speed',String(shipSpeed))}catch(_){}});
  try{setTheme(localStorage.getItem('hyperdrive-theme')||'default')}catch(_){setTheme('default')}
  setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld()},250);
  renderAlarms();
