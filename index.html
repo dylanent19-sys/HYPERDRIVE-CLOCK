@@ -48,6 +48,45 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .pill{border:1px solid #5ce6ff55;background:linear-gradient(145deg,#1b3261dd,#11162ee8);box-shadow:inset 0 1px #ffffff26,0 5px 0 #080d20,0 10px 22px #0007;border-radius:15px;padding:12px 16px;color:#dffaff;font-size:11px;font-weight:850;letter-spacing:.13em;min-width:0;flex:1;text-align:center}
 .pill span{display:block;color:#69dfff;font-size:9px;margin-top:5px;letter-spacing:.16em}.pill.button{font-family:inherit;cursor:pointer}.pill.button:active{transform:translateY(1px)}.power-track{height:4px;margin:7px auto 0;width:76%;border-radius:8px;background:#071326;overflow:hidden;box-shadow:inset 0 1px 3px #000}.power-fill{height:100%;width:84%;border-radius:8px;background:linear-gradient(90deg,#4ceaff,#9a7cff,#ff63d9);box-shadow:0 0 9px #5ceaff;transform-origin:left center}
 @media(max-height:650px){.shell{padding-top:14px;padding-bottom:12px}.clock-wrap{width:min(70vw,340px)}.date{margin-top:8px}}
+
+/* Hyperdrive systems console */
+.systems-trigger{position:absolute;right:0;top:0;min-height:44px;padding:9px 13px;border:1px solid #59eaff66;border-radius:12px;background:#101d39cc;color:#c9faff;font:800 10px inherit;letter-spacing:.16em;box-shadow:0 0 18px #39dfff22}
+header{position:relative;width:min(100%,440px)}
+#systemsPanel{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;padding:16px;background:#020611df;backdrop-filter:blur(14px)}
+#systemsPanel.open{display:flex}
+.systems-card{width:min(100%,480px);max-height:min(88svh,760px);overflow:auto;border:1px solid #58eaff66;border-radius:22px;padding:18px;background:radial-gradient(circle at 50% 0,#1c3761,#0a1229 52%,#060b19);box-shadow:0 0 42px #32dfff26,inset 0 1px #ffffff20}
+.systems-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.systems-title{font-size:14px;font-weight:950;letter-spacing:.2em;color:#e8fbff}
+.systems-close{width:44px;height:44px;border:1px solid #6bdfff55;border-radius:12px;background:#111d37;color:#eafaff;font-size:22px}
+.system-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.system-tab{min-height:42px;border:1px solid #46658a;border-radius:10px;background:#101a32;color:#9fb8dc;font-size:9px;font-weight:900;letter-spacing:.08em}
+.system-tab.active{color:#061323;background:linear-gradient(120deg,#5deaff,#a58aff);border-color:#baf7ff}
+.system-page{display:none}.system-page.active{display:block}
+.system-label{display:block;margin:12px 0 6px;color:#a9c6e8;font-size:10px;font-weight:800;letter-spacing:.12em}
+.system-input,.system-select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #54749b;border-radius:11px;background:#071126;color:#f2fbff;font:700 15px inherit;outline:none}
+.system-action{min-height:44px;padding:10px 15px;border:1px solid #63eaff88;border-radius:11px;background:linear-gradient(120deg,#163b60,#30275c);color:#e9fcff;font:850 10px inherit;letter-spacing:.1em}
+.system-action.secondary{background:#111b31;border-color:#64799a;color:#c7d8f0}
+.system-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.system-row>*{flex:1}
+.system-note{margin-top:12px;color:#91a9ce;font-size:11px;line-height:1.5}
+.system-list{display:grid;gap:8px;margin-top:12px}
+.system-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid #385274;border-radius:12px;background:#0b1730;color:#eaf7ff;font-size:12px}
+.system-item small{display:block;color:#91aed2;margin-top:4px}
+.system-remove{min-width:42px;min-height:42px;border:1px solid #a45c87;border-radius:10px;background:#32152c;color:#ffc5e9}
+.big-readout{margin:16px 0;text-align:center;font-size:clamp(34px,10vw,52px);font-weight:950;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#e8fbff;text-shadow:0 0 20px #56dcff88}
+.city-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.city-card{padding:12px;border:1px solid #3e5c80;border-radius:12px;background:#0a1730}
+.city-name{font-size:10px;letter-spacing:.12em;color:#9eb8dc;font-weight:850}
+.city-time{margin-top:6px;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#eafaff}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.theme-choice{min-height:62px;border:1px solid #587396;border-radius:12px;background:#101b34;color:#eafaff;font-weight:850;letter-spacing:.08em}
+.theme-choice.active{border-color:#fff;box-shadow:0 0 16px #5ceaff66}
+body[data-theme="violet"] #dial{filter:hue-rotate(48deg)}
+body[data-theme="sunrise"] #dial{filter:hue-rotate(112deg) saturate(1.18)}
+body[data-theme="emerald"] #dial{filter:hue-rotate(205deg) saturate(1.12)}
+body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
+@media(max-width:380px){.systems-card{padding:13px}.system-tabs{gap:4px}.system-tab{font-size:8px}.systems-trigger{font-size:9px;padding:8px}}
+
 </style>
 </head>
 <body>
@@ -57,7 +96,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   <div class="splash-copy"><div class="splash-name">HYPERDRIVE</div><div class="splash-tag">COSMIC TIME ENGINE</div><div class="splash-loading"></div></div>
 </div>
 <main class="shell">
-  <header style="text-align:center"><div class="brand">HYPERDRIVE</div><div class="sub">COSMIC TIME ENGINE</div></header>
+  <header style="text-align:center"><div class="brand">HYPERDRIVE</div><div class="sub">COSMIC TIME ENGINE</div><button class="systems-trigger" id="systemsOpen" type="button">SYSTEMS +</button></header>
   <section class="clock-wrap" aria-label="Live cosmic clock">
     <canvas id="dial" aria-hidden="true"></canvas>
     <div class="readout"><div class="time" id="time">--:--</div><div class="ampm" id="ampm">--</div><div class="date" id="date">LOADING LOCAL TIME</div></div>
@@ -69,6 +108,45 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
     <div class="pill">REACTOR POWER<span id="power">84%</span><div class="power-track"><div class="power-fill" id="powerFill"></div></div></div>
   </footer>
 </main>
+
+<div id="systemsPanel" aria-hidden="true">
+ <section class="systems-card" role="dialog" aria-modal="true" aria-labelledby="systemsHeading">
+  <div class="systems-head"><div><div class="systems-title" id="systemsHeading">HYPERDRIVE SYSTEMS</div><div class="system-note" style="margin-top:4px">MISSION CONTROL • LOCAL DEVICE</div></div><button class="systems-close" id="systemsClose" aria-label="Close systems">×</button></div>
+  <nav class="system-tabs" aria-label="Hyperdrive systems">
+   <button class="system-tab active" data-page="alarm">ALARM</button><button class="system-tab" data-page="timer">TIMER</button><button class="system-tab" data-page="world">WORLD</button><button class="system-tab" data-page="reactor">REACTOR</button>
+  </nav>
+  <section class="system-page active" id="page-alarm">
+   <label class="system-label" for="alarmTime">SET ALARM TIME</label><input class="system-input" id="alarmTime" type="time" value="07:00">
+   <label class="system-label" for="alarmLabel">MISSION LABEL</label><input class="system-input" id="alarmLabel" maxlength="32" placeholder="Morning launch">
+   <div class="system-row"><button class="system-action" id="addAlarm">ARM ALARM</button><button class="system-action secondary" id="testAlarm">TEST SOUND</button></div>
+   <div class="system-list" id="alarmList"></div>
+   <p class="system-note">Alarms sound while HYPERDRIVE is open and active. Android may suspend browser alarms when the app is closed or the phone restricts background activity. Keep the app open for dependable alerts.</p>
+  </section>
+  <section class="system-page" id="page-timer">
+   <div class="big-readout" id="timerReadout">05:00</div>
+   <div class="system-row"><div><label class="system-label" for="timerMinutes">MINUTES</label><input class="system-input" id="timerMinutes" type="number" min="0" max="999" value="5"></div><div><label class="system-label" for="timerSeconds">SECONDS</label><input class="system-input" id="timerSeconds" type="number" min="0" max="59" value="0"></div></div>
+   <div class="system-row"><button class="system-action" id="timerStart">START</button><button class="system-action secondary" id="timerReset">RESET</button></div>
+   <div class="system-note" id="timerStatus" aria-live="polite">COUNTDOWN READY</div>
+   <div class="divider" style="height:1px;background:#385274;margin:18px 0"></div>
+   <div class="city-name">FLIGHT STOPWATCH</div><div class="big-readout" id="stopwatchReadout">00:00.00</div>
+   <div class="system-row"><button class="system-action" id="stopwatchStart">START</button><button class="system-action secondary" id="stopwatchLap">LAP</button><button class="system-action secondary" id="stopwatchReset">RESET</button></div>
+   <div class="system-list" id="lapList"></div>
+  </section>
+  <section class="system-page" id="page-world">
+   <p class="system-note">LIVE LOCAL DEVICE TIME ACROSS THE GALAXY.</p><div class="city-grid" id="worldClocks"></div>
+  </section>
+  <section class="system-page" id="page-reactor">
+   <p class="system-note">Choose a reactor atmosphere. Your selection is saved on this device.</p>
+   <div class="theme-grid">
+    <button class="theme-choice active" data-theme-choice="default">CYAN CORE</button>
+    <button class="theme-choice" data-theme-choice="violet">NEBULA VIOLET</button>
+    <button class="theme-choice" data-theme-choice="sunrise">SOLAR FLARE</button>
+    <button class="theme-choice" data-theme-choice="emerald">EMERALD DRIVE</button>
+    <button class="theme-choice" data-theme-choice="ice">GLACIAL ION</button>
+   </div>
+  </section>
+ </section>
+</div>
 <script>
 (()=>{'use strict';
 const dial=document.getElementById('dial'),ctx=dial.getContext('2d'),stars=document.getElementById('stars'),sctx=stars.getContext('2d');
@@ -158,7 +236,43 @@ ctx.restore();
  const pulseGlow=ctx.createRadialGradient(c,c,R*.12,c,c,R*.35);pulseGlow.addColorStop(0,'rgba(0,0,0,0)');pulseGlow.addColorStop(.72,`hsla(${(reactorHue+180)%360} 90% 58% / ${.06+breath*.06})`);pulseGlow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=pulseGlow;ctx.beginPath();ctx.arc(c,c,R*.35,0,Math.PI*2);ctx.fill();
  const power=78+Math.round((.5+.5*Math.sin(now*.0008))*19);$('power').textContent=power+'%';$('powerFill').style.width=power+'%';
 }
-function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
+
+ // HYPERDRIVE SYSTEMS: alarms, mission timer, world clocks and reactor themes.
+ const panel=document.getElementById('systemsPanel');
+ const alarmStoreKey='hyperdrive-alarms-v1';
+ let alarms=[];try{alarms=JSON.parse(localStorage.getItem(alarmStoreKey)||'[]');if(!Array.isArray(alarms))alarms=[]}catch(_){alarms=[]}
+ let timerRemaining=300000,timerEnds=0,timerRunning=false,stopwatchBase=0,stopwatchStarted=0,stopwatchRunning=false,laps=[];
+ const saveAlarms=()=>{try{localStorage.setItem(alarmStoreKey,JSON.stringify(alarms))}catch(_){}};
+ function playChime(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();[0,1,2].forEach((n)=>{const osc=ac.createOscillator(),gain=ac.createGain();osc.type='sine';osc.frequency.value=[660,880,990][n];gain.gain.setValueAtTime(.0001,ac.currentTime+n*.2);gain.gain.exponentialRampToValueAtTime(.18,ac.currentTime+n*.2+.035);gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+n*.2+.42);osc.connect(gain);gain.connect(ac.destination);osc.start(ac.currentTime+n*.2);osc.stop(ac.currentTime+n*.2+.45)});setTimeout(()=>ac.close(),1500)}catch(_){}}
+ function vibrate(){if(navigator.vibrate)navigator.vibrate([180,100,180,100,350])}
+ function openSystems(page='alarm'){panel.classList.add('open');panel.setAttribute('aria-hidden','false');document.querySelectorAll('.system-tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.system-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));renderAlarms();renderWorld()}
+ function closeSystems(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true')}
+ document.getElementById('systemsOpen').addEventListener('click',()=>openSystems('alarm'));
+ document.getElementById('systemsClose').addEventListener('click',closeSystems);
+ panel.addEventListener('click',e=>{if(e.target===panel)closeSystems()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSystems()});
+ document.querySelectorAll('.system-tab').forEach(b=>b.addEventListener('click',()=>openSystems(b.dataset.page)));
+ function renderAlarms(){const host=document.getElementById('alarmList');host.innerHTML='';if(!alarms.length){host.innerHTML='<div class="system-note">NO ALARMS ARMED YET.</div>';return}alarms.forEach(a=>{const item=document.createElement('div');item.className='system-item';const info=document.createElement('div');info.innerHTML='<strong></strong><small></small>';info.querySelector('strong').textContent=a.time;info.querySelector('small').textContent=(a.label||'Hyperdrive alarm')+' • '+(a.enabled?'ARMED':'PAUSED');const toggle=document.createElement('button');toggle.className='system-action secondary';toggle.textContent=a.enabled?'PAUSE':'ENABLE';toggle.addEventListener('click',()=>{a.enabled=!a.enabled;saveAlarms();renderAlarms()});const remove=document.createElement('button');remove.className='system-remove';remove.textContent='×';remove.setAttribute('aria-label','Remove alarm');remove.addEventListener('click',()=>{alarms=alarms.filter(x=>x.id!==a.id);saveAlarms();renderAlarms()});item.append(info,toggle,remove);host.append(item)})}
+ document.getElementById('addAlarm').addEventListener('click',()=>{const time=document.getElementById('alarmTime').value;if(!time){document.getElementById('alarmTime').focus();return}alarms.push({id:Date.now()+Math.random(),time,label:document.getElementById('alarmLabel').value.trim(),enabled:true,lastFired:''});saveAlarms();renderAlarms()});
+ document.getElementById('testAlarm').addEventListener('click',()=>{playChime();vibrate()});
+ function checkAlarms(){const d=new Date(),now=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'),day=d.toDateString();alarms.forEach(a=>{if(a.enabled&&a.time===now&&a.lastFired!==day){a.lastFired=day;playChime();vibrate();const label=a.label||'Hyperdrive alarm';document.getElementById('timerStatus').textContent='ALARM: '+label;if('Notification'in window&&Notification.permission==='granted'){try{new Notification('HYPERDRIVE ALARM',{body:label})}catch(_){}}}});saveAlarms()}
+ document.getElementById('timerStart').addEventListener('click',()=>{if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());timerRunning=false;document.getElementById('timerStart').textContent='RESUME';document.getElementById('timerStatus').textContent='COUNTDOWN PAUSED'}else{if(timerRemaining<=0){const m=Math.max(0,Math.min(999,Number(document.getElementById('timerMinutes').value)||0)),s=Math.max(0,Math.min(59,Number(document.getElementById('timerSeconds').value)||0));timerRemaining=(m*60+s)*1000}if(timerRemaining<=0)return;timerEnds=Date.now()+timerRemaining;timerRunning=true;document.getElementById('timerStart').textContent='PAUSE';document.getElementById('timerStatus').textContent='MISSION IN PROGRESS'}}});
+ document.getElementById('timerReset').addEventListener('click',()=>{timerRunning=false;timerRemaining=(Math.max(0,Number(document.getElementById('timerMinutes').value)||0)*60+Math.max(0,Number(document.getElementById('timerSeconds').value)||0))*1000;document.getElementById('timerStart').textContent='START';document.getElementById('timerStatus').textContent='COUNTDOWN READY';updateTimer()});
+ function updateTimer(){if(timerRunning){timerRemaining=Math.max(0,timerEnds-Date.now());if(timerRemaining===0){timerRunning=false;playChime();vibrate();document.getElementById('timerStart').textContent='START';document.getElementById('timerStatus').textContent='MISSION COMPLETE • TIMER FINISHED'}}const total=Math.ceil(timerRemaining/1000),m=Math.floor(total/60),s=total%60;document.getElementById('timerReadout').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+ function updateStopwatch(){const ms=stopwatchBase+(stopwatchRunning?Date.now()-stopwatchStarted:0),hund=Math.floor(ms%1000/10),total=Math.floor(ms/1000),m=Math.floor(total/60),s=total%60;document.getElementById('stopwatchReadout').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(hund).padStart(2,'0')}
+ document.getElementById('stopwatchStart').addEventListener('click',()=>{stopwatchRunning=!stopwatchRunning;if(stopwatchRunning)stopwatchStarted=Date.now();else stopwatchBase+=Date.now()-stopwatchStarted;document.getElementById('stopwatchStart').textContent=stopwatchRunning?'PAUSE':'RESUME';updateStopwatch()});
+ document.getElementById('stopwatchLap').addEventListener('click',()=>{if(!stopwatchRunning)return;const ms=stopwatchBase+Date.now()-stopwatchStarted;laps.unshift(ms);const host=document.getElementById('lapList');const total=Math.floor(ms/1000),m=Math.floor(total/60),s=total%60;const item=document.createElement('div');item.className='system-item';item.textContent='LAP '+laps.length+' — '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(Math.floor(ms%1000/10)).padStart(2,'0');host.prepend(item)});
+ document.getElementById('stopwatchReset').addEventListener('click',()=>{stopwatchRunning=false;stopwatchBase=0;laps=[];document.getElementById('stopwatchStart').textContent='START';document.getElementById('lapList').innerHTML='';updateStopwatch()});
+ const cities=[['NEW YORK','America/New_York'],['LONDON','Europe/London'],['NAIROBI','Africa/Nairobi'],['TOKYO','Asia/Tokyo'],['DUBAI','Asia/Dubai'],['SYDNEY','Australia/Sydney'],['LOS ANGELES','America/Los_Angeles'],['UTC','UTC']];
+ function renderWorld(){const host=document.getElementById('worldClocks');host.innerHTML='';const d=new Date();cities.forEach(([name,zone])=>{const card=document.createElement('div');card.className='city-card';const nm=document.createElement('div');nm.className='city-name';nm.textContent=name;const tm=document.createElement('div');tm.className='city-time';tm.dataset.zone=zone;tm.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!use24,timeZone:zone}).format(d);card.append(nm,tm);host.append(card)})}
+ function updateWorld(){document.querySelectorAll('.city-time').forEach(el=>{el.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!use24,timeZone:el.dataset.zone}).format(new Date())})}
+ function setTheme(theme){document.body.dataset.theme=theme==='default'?'':theme;try{localStorage.setItem('hyperdrive-theme',theme)}catch(_){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme))}
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
+ try{setTheme(localStorage.getItem('hyperdrive-theme')||'default')}catch(_){setTheme('default')}
+ setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld()},250);
+ renderAlarms();
+
+ function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 $('formatToggle').addEventListener('click',()=>{use24=!use24});
 const clockWrap=document.querySelector('.clock-wrap');clockWrap.classList.add('starting');setTimeout(()=>clockWrap.classList.remove('starting'),2500);
 const launchSplash=document.getElementById('launchSplash');
