@@ -606,19 +606,21 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
             paint.textAlign = Paint.Align.CENTER
             paint.color = Color.WHITE
-            paint.textSize = min(w * .08f, radius * .18f)
+            // Give the wallpaper readout a deliberate vertical stack so the
+            // time, AM/PM and date never collide inside the reactor wheel.
+            paint.textSize = min(w * .075f, radius * .155f)
             paint.setShadowLayer(4f, 0f, 2f, Color.BLACK)
-            canvas.drawText(timeText, cx, cy + radius * .01f, paint)
+            canvas.drawText(timeText, cx, cy - radius * .045f, paint)
             paint.clearShadowLayer()
-            paint.textSize = w * .026f
+            paint.textSize = min(w * .026f, radius * .058f)
             paint.color = Color.rgb(170, 245, 255)
             paint.setShadowLayer(12f, 0f, 0f, hsv(190f + themeShift))
-            canvas.drawText(ampmText, cx, cy + radius * .035f, paint)
+            canvas.drawText(ampmText, cx, cy + radius * .055f, paint)
             paint.clearShadowLayer()
-            paint.textSize = w * .023f
+            paint.textSize = min(w * .023f, radius * .05f)
             paint.color = Color.rgb(240, 247, 255)
             paint.setShadowLayer(4f, 0f, 2f, Color.BLACK)
-            canvas.drawText(dateText, cx, cy + radius * .075f, paint)
+            canvas.drawText(dateText, cx, cy + radius * .125f, paint)
             paint.clearShadowLayer()
 
             // Same header, caption and three footer modules as the home clock.
@@ -632,51 +634,8 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.textSize = min(w * .021f, 14f)
             paint.color = Color.rgb(140, 166, 216)
             canvas.drawText("COSMIC TIME ENGINE", cx, h * .10f, paint)
-            paint.textSize = min(w * .020f, 12f)
-            paint.color = Color.rgb(124, 154, 203)
-            canvas.drawText("LOCAL ORBIT  •  LIVE SYSTEM TIME", cx, cy + radius * .78f, paint)
-
-            val footerY = h * .93f
-            val boxW = min(w * .285f, 170f)
-            val boxH = min(h * .07f, 68f)
-            val gap = w * .018f
-            val totalW = boxW * 3f + gap * 2f
-            val left = (w - totalW) / 2f
-            val power = 78 + ((.5f + .5f * sin(elapsed * .0008).toFloat()) * 19f).toInt()
-            val labels = arrayOf("SECONDS", "TIME FORMAT", "REACTOR POWER")
-            val values = arrayOf(String.format(Locale.getDefault(), "%02d", second), if (use24) "24 HOUR" else "12 HOUR", "$power%")
-            for (i in 0 until 3) {
-                val x = left + i * (boxW + gap)
-                val rect = RectF(x, footerY - boxH * .5f, x + boxW, footerY + boxH * .5f)
-                paint.style = Paint.Style.FILL
-                paint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom,
-                    intArrayOf(Color.argb(230, 27, 50, 97), Color.argb(235, 17, 22, 46)), null, Shader.TileMode.CLAMP)
-                canvas.drawRoundRect(rect, 15f, 15f, paint)
-                paint.shader = null
-                paint.style = Paint.Style.STROKE
-                paint.strokeWidth = 1.2f
-                paint.color = Color.argb(90, Color.red(accent), Color.green(accent), Color.blue(accent))
-                canvas.drawRoundRect(rect, 15f, 15f, paint)
-                paint.style = Paint.Style.FILL
-                paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
-                paint.textSize = w * .023f
-                paint.color = Color.rgb(223, 250, 255)
-                canvas.drawText(labels[i], rect.centerX(), rect.centerY() - 2f, paint)
-                paint.textSize = w * .019f
-                paint.color = Color.rgb(105, 223, 255)
-                canvas.drawText(values[i], rect.centerX(), rect.centerY() + 14f, paint)
-                if (i == 2) {
-                    val track = RectF(rect.left + boxW * .13f, rect.bottom - 8f, rect.right - boxW * .13f, rect.bottom - 4f)
-                    paint.color = Color.rgb(7, 19, 38)
-                    canvas.drawRoundRect(track, 4f, 4f, paint)
-                    val fill = RectF(track.left, track.top, track.left + track.width() * power / 100f, track.bottom)
-                    paint.shader = LinearGradient(fill.left, fill.top, fill.right, fill.bottom,
-                        intArrayOf(hsv(190f + themeShift), hsv(265f + themeShift), hsv(320f + themeShift)),
-                        null, Shader.TileMode.CLAMP)
-                    canvas.drawRoundRect(fill, 4f, 4f, paint)
-                    paint.shader = null
-                }
-            }
+            // Keep the live wallpaper canvas clean: no bottom status strip or
+            // footer cards, just the full-screen reactor and its clock.
         }
     }
 }
