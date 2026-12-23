@@ -448,6 +448,8 @@ ctx.restore();
  wallpaperGallery.addEventListener('click',e=>{if(e.target===wallpaperGallery)closeWallpaperGallery()});
  document.querySelectorAll('[data-wallpaper-theme]').forEach(choice=>choice.addEventListener('click',()=>{
   const theme=choice.dataset.wallpaperTheme;
+  const wallpaperBackgrounds={default:'deep',nebula:'nebula',solar:'solar',aurora:'aurora',ice:'ice',crimson:'crimson',ocean:'ocean',violet:'violet',eclipse:'eclipse',supernova:'supernova',emerald:'emerald',rose:'rose'};
+  setBackground(wallpaperBackgrounds[theme]||'deep');
   if(window.HyperdriveNative&&window.HyperdriveNative.applyWallpaperTheme){window.HyperdriveNative.applyWallpaperTheme(theme);closeWallpaperGallery()}
   else{window.alert('Choose a wallpaper theme in the HYPERDRIVE Android app.');}
  }));
