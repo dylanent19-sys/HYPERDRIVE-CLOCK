@@ -2,6 +2,7 @@ plugins {
     id "com.android.application"
     id "org.jetbrains.kotlin.android"
 }
+// HYPERDRIVE Android native shell and AlarmManager integration.
 android {
     namespace "com.hyperdrive.clock"
     compileSdk 35
