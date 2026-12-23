@@ -89,10 +89,24 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun applyWallpaperTheme(themeId: String) {
-            val allowedThemes = setOf("default", "nebula", "solar", "aurora", "ice")
+            val allowedThemes = setOf("default", "nebula", "solar", "aurora", "ice", "crimson", "ocean", "violet", "eclipse", "supernova", "emerald", "rose")
             val selectedTheme = if (allowedThemes.contains(themeId)) themeId else "default"
+            val themeBackground = when (selectedTheme) {
+                "nebula" -> "nebula"
+                "solar" -> "solar"
+                "aurora" -> "aurora"
+                "ice" -> "ice"
+                "crimson" -> "crimson"
+                "ocean" -> "ocean"
+                "violet" -> "violet"
+                "eclipse" -> "eclipse"
+                "supernova" -> "supernova"
+                "emerald" -> "emerald"
+                "rose" -> "rose"
+                else -> "deep"
+            }
             activity.getSharedPreferences("hyperdrive_wallpaper_prefs", android.content.Context.MODE_PRIVATE)
-                .edit().putString("theme", selectedTheme).apply()
+                .edit().putString("theme", selectedTheme).putString("background", themeBackground).apply()
             activity.runOnUiThread { launchWallpaperPicker(true) }
         }
 
@@ -118,7 +132,7 @@ class MainActivity : Activity() {
                                        background: String, accent: String, use24: Boolean) {
             val allowedThemes = setOf("default", "violet", "sunrise", "emerald", "ice")
             val allowedEffects = setOf("ion", "plasma", "solar", "ghost")
-            val allowedBackgrounds = setOf("deep", "nebula", "aurora", "void")
+            val allowedBackgrounds = setOf("deep", "nebula", "aurora", "void", "solar", "ice", "crimson", "ocean", "violet", "eclipse", "supernova", "emerald", "rose")
             activity.getSharedPreferences("hyperdrive_wallpaper_prefs", android.content.Context.MODE_PRIVATE)
                 .edit()
                 .putString("reactor_theme", if (reactorTheme in allowedThemes) reactorTheme else "default")
