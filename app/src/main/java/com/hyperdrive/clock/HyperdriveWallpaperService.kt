@@ -593,16 +593,16 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.textSize = min(w * .035f, 24f)
             paint.color = accent
             paint.setShadowLayer(16f, 0f, 0f, Color.argb(130, 66, 223, 255))
-            canvas.drawText("HYPERDRIVE", cx, h * .105f, paint)
+            canvas.drawText("HYPERDRIVE", cx, h * .075f, paint)
             paint.clearShadowLayer()
             paint.textSize = min(w * .021f, 14f)
             paint.color = Color.rgb(140, 166, 216)
-            canvas.drawText("COSMIC TIME ENGINE", cx, h * .13f, paint)
+            canvas.drawText("COSMIC TIME ENGINE", cx, h * .10f, paint)
             paint.textSize = min(w * .020f, 12f)
             paint.color = Color.rgb(124, 154, 203)
             canvas.drawText("LOCAL ORBIT  •  LIVE SYSTEM TIME", cx, cy + radius * .78f, paint)
 
-            val footerY = h * .91f
+            val footerY = h * .93f
             val boxW = min(w * .285f, 170f)
             val boxH = min(h * .07f, 68f)
             val gap = w * .018f
