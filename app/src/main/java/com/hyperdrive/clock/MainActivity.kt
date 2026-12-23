@@ -3,6 +3,8 @@ package com.hyperdrive.clock
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.content.ComponentName
+import android.app.WallpaperManager
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -77,6 +79,23 @@ class MainActivity : Activity() {
                     activity.startActivity(intent)
                 }
                 Toast.makeText(activity, "Allow notifications and Alarms & reminders for reliable alarms.", Toast.LENGTH_LONG).show()
+            }
+        }
+
+        @JavascriptInterface
+        fun openLiveWallpaperPicker() {
+            activity.runOnUiThread {
+                try {
+                    val intent = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).apply {
+                        putExtra(
+                            WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                            ComponentName(activity, HyperdriveWallpaperService::class.java)
+                        )
+                    }
+                    activity.startActivity(intent)
+                } catch (_: Exception) {
+                    Toast.makeText(activity, "Live wallpaper setup is unavailable on this device.", Toast.LENGTH_LONG).show()
+                }
             }
         }
 
