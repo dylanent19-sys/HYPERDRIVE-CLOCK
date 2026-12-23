@@ -10,7 +10,7 @@ HYPERDRIVE is a cosmic clock and focus command deck. The production web/PWA rema
 - REACTOR customization plus STUDIO accent color and sound packs
 
 ## Android edition
-The `android/` project wraps the live HYPERDRIVE interface in an Android app and adds native daily alarms using Android AlarmManager. The Android app currently needs an internet connection to load the clock interface; the installable PWA remains available separately for offline use.
+The `android/` project bundles the current HYPERDRIVE interface into an Android app and adds native daily alarms using Android AlarmManager. The Android edition works offline; the installable PWA remains available separately for offline use as well.
 
 ### Build APK
 A GitHub Actions workflow builds a debug APK when Android project files change. Open the repository's **Actions** tab, select **Build HYPERDRIVE Android APK**, and download the `hyperdrive-clock-android` artifact from a successful run.
