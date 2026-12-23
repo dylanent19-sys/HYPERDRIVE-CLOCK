@@ -235,16 +235,13 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.clearShadowLayer()
             paint.textSize = min(w * .032f, 22f)
             paint.color = Color.rgb(194, 235, 255)
-            paint.letterSpacing = .12f
             canvas.drawText(dateText, cx, cy + radius * .18f, paint)
-            paint.letterSpacing = 0f
 
             // Fixed labels remain clear of launcher icons and the system clock.
             paint.textAlign = Paint.Align.CENTER
             paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
             paint.textSize = min(w * .035f, 24f)
             paint.color = Color.rgb(206, 245, 255)
-            paint.letterSpacing = .34f
             canvas.drawText("HYPERDRIVE", cx, h * .105f, paint)
             paint.textSize = min(w * .019f, 13f)
             paint.color = Color.rgb(119, 157, 205)
