@@ -72,6 +72,15 @@ header{position:relative;width:min(100%,440px)}
 body[data-bg="nebula"]{background:radial-gradient(ellipse at 24% 35%,#3b1c62 0,transparent 42%),radial-gradient(ellipse at 76% 62%,#123d68 0,transparent 44%),#050817}
 body[data-bg="aurora"]{background:radial-gradient(ellipse at 50% 5%,#124b55 0,transparent 48%),radial-gradient(ellipse at 20% 80%,#26336b 0,transparent 45%),#030a18}
 body[data-bg="void"]{background:radial-gradient(ellipse at 50% 45%,#101729 0,#03050c 70%)}
+body[data-bg="solar"]{background:radial-gradient(ellipse at 72% 22%,#a34a16 0,transparent 42%),radial-gradient(ellipse at 18% 76%,#542014 0,transparent 48%),#09070d}
+body[data-bg="ice"]{background:radial-gradient(ellipse at 50% 24%,#1d6695 0,transparent 46%),radial-gradient(ellipse at 80% 82%,#202d79 0,transparent 45%),#030b20}
+body[data-bg="crimson"]{background:radial-gradient(ellipse at 20% 30%,#8d174a 0,transparent 46%),radial-gradient(ellipse at 80% 75%,#5c1632 0,transparent 42%),#100512}
+body[data-bg="ocean"]{background:radial-gradient(ellipse at 50% 20%,#075b78 0,transparent 50%),radial-gradient(ellipse at 18% 82%,#123f78 0,transparent 44%),#020c1d}
+body[data-bg="violet"]{background:radial-gradient(ellipse at 52% 18%,#6738a5 0,transparent 46%),radial-gradient(ellipse at 84% 80%,#3c1d72 0,transparent 44%),#080619}
+body[data-bg="eclipse"]{background:radial-gradient(circle at 50% 42%,#493c69 0,transparent 35%),radial-gradient(ellipse at 50% 50%,#11152e 0,#02040d 74%)}
+body[data-bg="supernova"]{background:radial-gradient(ellipse at 50% 30%,#b94b28 0,transparent 42%),radial-gradient(ellipse at 80% 82%,#663078 0,transparent 48%),#090611}
+body[data-bg="emerald"]{background:radial-gradient(ellipse at 25% 28%,#167653 0,transparent 45%),radial-gradient(ellipse at 78% 80%,#124b68 0,transparent 48%),#03120f}
+body[data-bg="rose"]{background:radial-gradient(ellipse at 24% 24%,#8e2c73 0,transparent 45%),radial-gradient(ellipse at 80% 80%,#472d83 0,transparent 46%),#100719}
 #wakeOverlay{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;background:radial-gradient(circle,#1a3b65ee,#030611f5 72%);text-align:center;backdrop-filter:blur(12px)}
 #wakeOverlay.show{display:grid;animation:wakePulse 1.2s ease-in-out infinite alternate}
 .wake-core{width:min(78vw,300px);aspect-ratio:1;border:2px solid #6deaff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px #48dfff88,inset 0 0 35px #48dfff44}
@@ -169,10 +178,47 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
 .wallpaper-choice.aurora{--wallpaper-accent:#51ffc0}.wallpaper-choice.aurora .wallpaper-art{background:radial-gradient(circle,#22c88c55,#061d1d 72%)}
 .wallpaper-choice.ice{--wallpaper-accent:#7adfff}.wallpaper-choice.ice .wallpaper-art{background:radial-gradient(circle,#4d9fff55,#071629 72%)}
 .wallpaper-choice.default{--wallpaper-accent:#59eaff}
+.wallpaper-choice.crimson{--wallpaper-accent:#ff4d79}.wallpaper-choice.crimson .wallpaper-art{background:radial-gradient(circle,#ff285855,#270817 72%)}
+.wallpaper-choice.ocean{--wallpaper-accent:#37d9ff}.wallpaper-choice.ocean .wallpaper-art{background:radial-gradient(circle,#0a9cba66,#06172d 72%)}
+.wallpaper-choice.violet{--wallpaper-accent:#a879ff}.wallpaper-choice.violet .wallpaper-art{background:radial-gradient(circle,#803cff66,#120b2b 72%)}
+.wallpaper-choice.eclipse{--wallpaper-accent:#b6a7ff}.wallpaper-choice.eclipse .wallpaper-art{background:radial-gradient(circle,#6a5b9566,#080b19 72%)}
+.wallpaper-choice.supernova{--wallpaper-accent:#ff835a}.wallpaper-choice.supernova .wallpaper-art{background:radial-gradient(circle,#ff512e66,#2a0c22 72%)}
+.wallpaper-choice.emerald{--wallpaper-accent:#5aff9b}.wallpaper-choice.emerald .wallpaper-art{background:radial-gradient(circle,#16a85b66,#051c17 72%)}
+.wallpaper-choice.rose{--wallpaper-accent:#ff79c8}.wallpaper-choice.rose .wallpaper-art{background:radial-gradient(circle,#d93b9866,#210d2b 72%)}
 .wallpaper-copy{min-width:0}.wallpaper-copy strong{display:block;font-size:10px;font-weight:950;letter-spacing:.1em}.wallpaper-copy small{display:block;margin-top:5px;color:#9bb1cf;font-size:9px}
 .wallpaper-apply{color:var(--wallpaper-accent);font-size:8px;font-weight:950;letter-spacing:.08em;white-space:nowrap}
 .wallpaper-gallery-foot{margin-top:13px;color:#829abd;font-size:9px;line-height:1.5;text-align:center}
 @media(max-width:360px){.wallpaper-gallery-card{padding:13px}.wallpaper-choice{grid-template-columns:54px minmax(0,1fr) auto;gap:8px}.wallpaper-art{width:54px;height:54px}.wallpaper-apply{font-size:7px}}
+/* HYPERDRIVE 3D colour pass */
+body{background-size:150% 150%;animation:cosmicDrift 24s ease-in-out infinite alternate}
+@keyframes cosmicDrift{0%{background-position:0% 15%}100%{background-position:100% 85%}}
+.shell:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 8%,#6ceaff18,transparent 42%),radial-gradient(ellipse at 4% 65%,#ff4fc51a,transparent 36%),radial-gradient(ellipse at 96% 72%,#8b6cff20,transparent 34%)}
+.brand{color:#f2fcff;text-shadow:0 0 8px #59eaff,0 0 24px #a15dff88,0 2px 3px #000}
+.sub,.caption{color:#c2d8ff;text-shadow:0 1px 4px #000,0 0 10px #347fff66}
+.time{color:#fff;text-shadow:0 2px 4px #000,0 0 10px #54dfff,0 0 24px #237bff,0 0 38px #b14dff88}
+.ampm{color:#e8fcff;text-shadow:0 1px 4px #000,0 0 14px #28cfff}
+.date{color:#fff;text-shadow:0 2px 5px #000,0 0 12px #000}
+.clock-wrap{filter:drop-shadow(0 30px 30px #000c) drop-shadow(0 0 20px #36dfff24);transform-style:preserve-3d}
+.clock-wrap:before{background:radial-gradient(circle at 38% 30%,#8cf8ff35 0,#4c60b655 25%,#111b4944 56%,transparent 72%);filter:blur(15px)}
+.pill,.systems-trigger,.system-action,.theme-choice,.wallpaper-choice{box-shadow:inset 0 1px 1px #ffffff40,inset 0 -2px 6px #0008,0 7px 0 #050a18,0 13px 24px #0009,0 0 18px #54dcff18}
+.pill{border-color:#8aeaff88;background:linear-gradient(145deg,#284c7c,#172447 55%,#0b132b);color:#fff}
+.pill span{color:#aaf4ff;text-shadow:0 0 10px #35cfff}
+.systems-trigger{color:#fff;background:linear-gradient(145deg,#244c77,#171d43);border-color:#9af2ff}
+.systems-card,.wallpaper-gallery-card{border-color:#8deaff88;background:linear-gradient(155deg,#203d68f5,#101b3af7 50%,#080f24f8);box-shadow:0 24px 70px #000d,inset 0 2px 2px #ffffff30,0 0 34px #40dfff24}
+.system-label,.mission-section-title{color:#c9ddff}
+.system-note,.wallpaper-gallery-sub,.wallpaper-copy small,.wallpaper-gallery-foot{color:#c2d5f1}
+.system-input,.system-select{color:#fff;border-color:#7294c5;background:linear-gradient(180deg,#182d50,#0b1831);box-shadow:inset 0 2px 5px #0009,0 2px 0 #314d77}
+.mission-stat,.focus-console,.city-card{background:linear-gradient(145deg,#23436c,#101d3a 58%,#0a142b);border-color:#7399c6;box-shadow:inset 0 2px 2px #ffffff20,0 8px 18px #0006}
+.mission-stat small,.city-name,.focus-caption{color:#c4dcff}
+.wallpaper-choice{border-color:#5479a8;background:linear-gradient(110deg,#203c63,#101b37 62%,#0a1429)}
+.wallpaper-choice:hover{border-color:var(--wallpaper-accent);box-shadow:0 0 20px color-mix(in srgb,var(--wallpaper-accent) 35%,transparent),inset 0 1px #ffffff40,0 8px 0 #050a18}
+.wallpaper-art{transform:perspective(160px) rotateX(14deg) rotateY(-12deg);box-shadow:inset 0 3px 8px #fff5,0 8px 14px #0009,0 0 20px color-mix(in srgb,var(--wallpaper-accent) 40%,transparent)}
+.wallpaper-art:before,.wallpaper-art:after{box-shadow:0 0 12px var(--wallpaper-accent),inset 0 0 8px var(--wallpaper-accent)}
+.wallpaper-copy strong{color:#fff;text-shadow:0 1px 3px #000}
+.wallpaper-apply{color:var(--wallpaper-accent);text-shadow:0 0 10px var(--wallpaper-accent)}
+.system-tab{color:#d2e3ff}
+.system-tab.active{box-shadow:0 4px 14px #0008,0 0 20px color-mix(in srgb,var(--pilot-accent,#59eaff) 35%,transparent)}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
 </style>
 </head>
 <body>
@@ -199,7 +245,7 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
  <section class="systems-card" role="dialog" aria-modal="true" aria-labelledby="systemsHeading">
   <div class="systems-head"><div><div class="systems-title" id="systemsHeading">HYPERDRIVE SYSTEMS</div><div class="system-note" style="margin-top:4px">MISSION CONTROL • LOCAL DEVICE</div></div><button class="systems-close" id="systemsClose" aria-label="Close systems">×</button></div>
   <nav class="system-tabs" aria-label="Hyperdrive systems">
-   <button class="system-tab active" data-page="mission">MISSION</button><button class="system-tab" data-page="alarm">ALARM</button><button class="system-tab" data-page="timer">TIMER</button><button class="system-tab" data-page="world">WORLD</button><button class="system-tab" data-page="reactor">REACTOR</button><button class="system-tab" data-page="stats">STATS</button><button class="system-tab" data-page="studio">STUDIO</button>
+   <button class="system-tab active" data-page="mission">MISSION</button><button class="system-tab" data-page="alarm">ALARM</button><button class="system-tab" data-page="timer">TIMER</button><button class="system-tab" data-page="world">WORLD</button><button class="system-tab" data-page="reactor">REACTOR</button><button class="system-tab" data-page="stats">STATS</button>
   </nav>
   <section class="system-page active" id="page-alarm">
    <label class="system-label" for="alarmTime">SET ALARM TIME</label><input class="system-input" id="alarmTime" type="time" value="07:00">
@@ -230,7 +276,7 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
     <button class="theme-choice" data-theme-choice="emerald">EMERALD DRIVE</button>
     <button class="theme-choice" data-theme-choice="ice">GLACIAL ION</button>
    </div>
-   <label class="system-label" for="backgroundChoice">COSMIC BACKGROUND</label><select class="system-select" id="backgroundChoice"><option value="deep">DEEP SPACE</option><option value="nebula">NEBULA CLOUD</option><option value="aurora">AURORA FIELD</option><option value="void">DARK VOID</option></select>
+   <label class="system-label" for="backgroundChoice">COSMIC BACKGROUND</label><select class="system-select" id="backgroundChoice"><option value="deep">DEEP SPACE</option><option value="nebula">NEBULA CLOUD</option><option value="aurora">AURORA FIELD</option><option value="void">DARK VOID</option><option value="solar">SOLAR STORM</option><option value="ice">ICE NEBULA</option><option value="crimson">CRIMSON RIFT</option><option value="ocean">DEEP OCEAN</option><option value="violet">VIOLET DIMENSION</option><option value="eclipse">ECLIPSE</option><option value="supernova">SUPERNOVA</option><option value="emerald">EMERALD GALAXY</option><option value="rose">ROSE QUASAR</option></select>
    <label class="system-label" for="shipEffectChoice">SPACESHIP ENGINE EFFECT</label><select class="system-select" id="shipEffectChoice"><option value="ion">ION STREAM • CYAN</option><option value="plasma">PLASMA • MAGENTA</option><option value="solar">SOLAR • GOLD</option><option value="ghost">GHOST • ICE BLUE</option></select>
    <label class="system-label" for="shipSpeedChoice">ORBIT SPEED <span id="shipSpeedLabel">2.25×</span></label><input class="system-input" id="shipSpeedChoice" type="range" min="1.2" max="4.5" step="0.15" value="2.25">
   </section>
@@ -263,14 +309,7 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
     <div class="mission-section-title">PILOT RECORD</div><div class="system-list" id="statsRecord"></div>
     <p class="system-note">Statistics are calculated from completed focus missions saved on this device. Your history stays private and local.</p>
    </section>
-   <section class="system-page" id="page-studio">
-    <div class="mission-topline"><span>PERSONALIZATION STUDIO</span><span>YOUR FLIGHT DECK</span></div>
-    <div class="studio-preview"><div class="studio-swatch"></div><strong style="color:var(--pilot-accent,#59eaff);letter-spacing:.18em">PILOT ACCENT</strong><div class="system-note">Customize the glow used across your command deck.</div></div>
-    <label class="system-label" for="customAccent">CUSTOM ACCENT COLOR</label><input class="system-color" id="customAccent" type="color" value="#59eaff">
-    <label class="system-label" for="soundPackChoice">ENGINE SOUND PACK</label><select class="system-select" id="soundPackChoice"><option value="classic">CLASSIC • TRIPLE TONE</option><option value="soft">SOFT • GENTLE CHIME</option><option value="silent">SILENT • VISUAL + VIBRATION</option></select>
-    <div class="system-row"><button class="system-action" id="previewSound">PREVIEW SOUND</button><button class="system-action secondary" id="resetStudio">RESET STUDIO</button></div>
-    <p class="system-note">Your accent and sound preferences are saved on this device. Reactor atmosphere, background, ship engine and orbit speed remain available in REACTOR LAB.</p>
-   </section>
+
   </section>
  </section>
 </div>
@@ -283,6 +322,13 @@ body[data-theme="ice"] #dial{filter:hue-rotate(-12deg) saturate(.82)}
    <button class="wallpaper-choice aurora" data-wallpaper-theme="aurora"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>AURORA FLOW</strong><small>Emerald light • deep teal</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
    <button class="wallpaper-choice ice" data-wallpaper-theme="ice"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>ICE RUNNER</strong><small>Glacial blue • frozen ion</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
    <button class="wallpaper-choice default" data-wallpaper-theme="default"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>CYAN CORE</strong><small>Classic HYPERDRIVE • neon blue</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice crimson" data-wallpaper-theme="crimson"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>CRIMSON RIFT</strong><small>Ruby plasma • danger-zone glow</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice ocean" data-wallpaper-theme="ocean"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>DEEP OCEAN</strong><small>Electric teal • abyssal blue</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice violet" data-wallpaper-theme="violet"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>VIOLET DIMENSION</strong><small>Ultraviolet rings • star haze</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice eclipse" data-wallpaper-theme="eclipse"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>ECLIPSE ENGINE</strong><small>Dark chrome • spectral corona</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice supernova" data-wallpaper-theme="supernova"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>SUPERNOVA</strong><small>Burning star • magenta flare</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice emerald" data-wallpaper-theme="emerald"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>EMERALD GALAXY</strong><small>Jade reactor • green aurora</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
+   <button class="wallpaper-choice rose" data-wallpaper-theme="rose"><span class="wallpaper-art"><i></i></span><span class="wallpaper-copy"><strong>ROSE QUASAR</strong><small>Rose gold • pink cosmic dust</small></span><span class="wallpaper-apply">APPLY ↗</span></button>
   </div>
   <div class="wallpaper-gallery-foot">Select a theme, preview it, then confirm SET WALLPAPER in Android.</div>
  </section>
@@ -445,8 +491,7 @@ ctx.restore();
  function updateWorld(){document.querySelectorAll('.city-time').forEach(el=>{el.textContent=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hour12:!use24,timeZone:el.dataset.zone}).format(new Date())})}
  function setTheme(theme){document.body.dataset.theme=theme==='default'?'':theme;try{localStorage.setItem('hyperdrive-theme',theme)}catch(_){}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme));syncWallpaperVisualSettings()}
  function renderPilotStats(){const total=focusHistory.reduce((n,x)=>n+(Number(x.minutes)||0),0),days={};focusHistory.forEach(x=>{const k=new Date(x.date).toDateString();days[k]=(days[k]||0)+(Number(x.minutes)||0)});const dates=Object.keys(days).map(k=>new Date(k)).sort((a,b)=>b-a);let streak=0,d=new Date();d.setHours(0,0,0,0);if(!days[d.toDateString()])d.setDate(d.getDate()-1);while(days[d.toDateString()]){streak++;d.setDate(d.getDate()-1)}$('statsTotalTime').textContent=total>=60?Math.floor(total/60)+'h '+(total%60)+'m':total+' min';$('statsTotalMissions').textContent=focusHistory.length;$('statsStreak').textContent=streak+' days';const best=Object.entries(days).sort((a,b)=>b[1]-a[1])[0];$('statsBestDay').textContent=best?Math.floor(best[1]/60)+'h '+best[1]%60+'m':'—';const chart=$('statsWeeklyChart');chart.innerHTML='';const week=[];for(let i=6;i>=0;i--){const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-i);week.push({label:day.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2),key:day.toDateString(),value:days[day.toDateString()]||0})}const max=Math.max(30,...week.map(x=>x.value));week.forEach(x=>{const col=document.createElement('div');col.className='stats-day';const bar=document.createElement('div');bar.className='stats-bar';bar.style.height=Math.max(4,x.value/max*112)+'px';bar.title=x.value+' focus minutes';const val=document.createElement('strong');val.textContent=x.value?x.value+'m':'—';const label=document.createElement('span');label.textContent=x.label;col.append(bar,val,label);chart.append(col)});const record=$('statsRecord');record.innerHTML='';[['LONGEST FOCUS SESSION',Math.max(0,...focusHistory.map(x=>Number(x.minutes)||0))+' min'],['TOTAL FOCUS HOURS',(total/60).toFixed(1)+' h'],['MISSIONS THIS WEEK',focusHistory.filter(x=>week.some(w=>w.key===new Date(x.date).toDateString())).length],['RECORDED DAYS',dates.length]].forEach(([label,value])=>{const item=document.createElement('div');item.className='system-item';const a=document.createElement('strong');a.textContent=label;const b=document.createElement('small');b.textContent=value;item.append(a,b);record.append(item)})}
- const accentInput=$('customAccent'),soundPackChoice=$('soundPackChoice');function applyAccent(value){document.documentElement.style.setProperty('--pilot-accent',value);try{localStorage.setItem('hyperdrive-custom-accent',value)}catch(_){}syncWallpaperVisualSettings()}try{accentInput.value=localStorage.getItem('hyperdrive-custom-accent')||'#59eaff';soundPackChoice.value=localStorage.getItem('hyperdrive-sound-pack')||'classic'}catch(_){}applyAccent(accentInput.value);accentInput.addEventListener('input',()=>applyAccent(accentInput.value));soundPackChoice.addEventListener('change',()=>{try{localStorage.setItem('hyperdrive-sound-pack',soundPackChoice.value)}catch(_){}});$('previewSound').addEventListener('click',playChime);
- $('resetStudio').addEventListener('click',()=>{accentInput.value='#59eaff';soundPackChoice.value='classic';applyAccent('#59eaff');try{localStorage.setItem('hyperdrive-sound-pack','classic')}catch(_){}});
+ const savedAccent=(()=>{try{return localStorage.getItem('hyperdrive-custom-accent')||'#59eaff'}catch(_){return '#59eaff'}})();document.documentElement.style.setProperty('--pilot-accent',savedAccent);
  const wakeOverlay=document.getElementById('wakeOverlay');function showWakeEffect(label){document.getElementById('wakeMessage').textContent=label;wakeOverlay.classList.add('show');wakeOverlay.setAttribute('aria-hidden','false')}
  document.getElementById('wakeDismiss').addEventListener('click',()=>{wakeOverlay.classList.remove('show');wakeOverlay.setAttribute('aria-hidden','true')});
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
@@ -463,7 +508,7 @@ ctx.restore();
  setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld();updateFocusMission()},250);
  renderAlarms();renderMissionControl();syncNativeAlarms();
 
- function updateTimeReadout(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR'}
+ function updateTimeReadout(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=(use24?pad(h24):String(h12))+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR'}
 function tick(){updateTimeReadout();draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 $('formatToggle').addEventListener('click',()=>setTimeFormat(!use24));
 setTimeFormat(use24);syncWallpaperVisualSettings();
