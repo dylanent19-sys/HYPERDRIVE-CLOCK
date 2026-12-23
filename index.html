@@ -50,16 +50,30 @@ const $=id=>document.getElementById(id);let w=0,h=0,dpr=1,starDots=[];
 function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=dial.getBoundingClientRect();w=r.width;h=r.height;dial.width=Math.round(w*dpr);dial.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars.width=Math.round(innerWidth*dpr);stars.height=Math.round(innerHeight*dpr);sctx.setTransform(dpr,0,0,dpr,0,0);starDots=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.2,a:Math.random()*.65+.15,p:Math.random()*6.28}));drawStars(0)}
 function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}sctx.globalAlpha=1}
 function arc(c,r,a,b,width,color,glow=0){ctx.beginPath();ctx.arc(c,c,r,a,b);ctx.lineWidth=width;ctx.lineCap='round';ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.stroke();ctx.shadowBlur=0}
-function draw(now){const c=w/2,r=w*.46;ctx.clearRect(0,0,w,h);
-const grad=ctx.createRadialGradient(c,c,r*.15,c,c,r);grad.addColorStop(0,'#101c3c');grad.addColorStop(.7,'#0a1530');grad.addColorStop(1,'#071025');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(c,c,r*.88,0,Math.PI*2);ctx.fill();
-arc(c,r*.91,0,Math.PI*2,2,'#8ceeff55',8);arc(c,r*.86,0,Math.PI*2,1,'#ff65dd66',5);
-for(let i=0;i<120;i++){const a=i*Math.PI*2/120-Math.PI/2,major=i%5===0;const r1=r*(major?.78:.815),r2=r*(major?.84:.835);ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.lineWidth=major?2:1;ctx.strokeStyle=major?'#b4f5ffcc':'#6b8abf88';ctx.stroke()}
-const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
-const sa=sec/60*Math.PI*2-Math.PI/2,ma=min/60*Math.PI*2-Math.PI/2,ha=hr/12*Math.PI*2-Math.PI/2;
-arc(c,r*.68,-Math.PI/2,ma,5,'#ff58d8',13);arc(c,r*.57,-Math.PI/2,ha,7,'#6beaff',15);
-const sx=c+Math.cos(sa)*r*.84,sy=c+Math.sin(sa)*r*.84;ctx.beginPath();ctx.arc(sx,sy,4.2,0,Math.PI*2);ctx.fillStyle='#fff';ctx.shadowColor='#61eaff';ctx.shadowBlur=20;ctx.fill();ctx.shadowBlur=0;
-for(const [a,rr,col] of [[ma,r*.68,'#ff68df'],[ha,r*.57,'#76f0ff']]){ctx.beginPath();ctx.arc(c+Math.cos(a)*rr,c+Math.sin(a)*rr,4,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=14;ctx.fill();ctx.shadowBlur=0}
-const inner=ctx.createRadialGradient(c-r*.1,c-r*.15,2,c,c,r*.37);inner.addColorStop(0,'#263e70');inner.addColorStop(1,'#0a1128');ctx.fillStyle=inner;ctx.beginPath();ctx.arc(c,c,r*.37,0,Math.PI*2);ctx.fill();arc(c,r*.37,0,Math.PI*2,1.5,'#9defff88',10);
+function draw(now){const c=w/2,R=w*.455,d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
+const sa=sec/60*Math.PI*2-Math.PI/2,ma=min/60*Math.PI*2-Math.PI/2,ha=hr/12*Math.PI*2-Math.PI/2,pulse=.5+.5*Math.sin(now*.002);
+ctx.clearRect(0,0,w,h);
+const halo=ctx.createRadialGradient(c,c,R*.25,c,c,R*1.08);halo.addColorStop(0,'rgba(32,94,142,.10)');halo.addColorStop(.68,'rgba(17,46,87,.12)');halo.addColorStop(1,'rgba(20,225,255,.02)');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(c,c,R*1.08,0,Math.PI*2);ctx.fill();
+// Outer reactor halo and metallic armor rails, matching the game wheel's silhouette.
+arc(c,R+R*.105,0,Math.PI*2,1.5,'rgba(0,255,210,.25)',16);
+arc(c,R+R*.075,0,Math.PI*2,2,'rgba(120,170,220,.28)',5);
+for(let i=0;i<48;i++){const a=i*Math.PI*2/48-Math.PI/2,major=i%4===0,r1=R*(major?1.015:1.035),r2=R*(major?1.105:1.065);ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.strokeStyle=major?(i%8===0?'#64efff':'#4ac8e6aa'):'rgba(130,160,190,.34)';ctx.lineWidth=major?2.2:1;ctx.stroke()}
+arc(c,R,0,Math.PI*2,21,'rgba(4,10,25,.98)',0);arc(c,R,0,Math.PI*2,13,'#263b59',4);arc(c,R-8,0,Math.PI*2,1.5,'rgba(190,225,255,.28)');arc(c,R+8,0,Math.PI*2,1.5,'rgba(150,190,220,.22)');
+for(let i=0;i<24;i++){const a=i*Math.PI*2/24-Math.PI/2,r1=R*.94,r2=R*1.06;ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.strokeStyle=i%2===0?'rgba(126,206,238,.68)':'rgba(120,160,190,.30)';ctx.lineWidth=i%2===0?1.5:1;ctx.stroke()}
+// The three orbiting reactor lights from the original HYPERDRIVE reactor track.
+for(let i=0;i<3;i++){const a=now*.00022*(i%2?-1:1)+i*Math.PI*2/3,rr=R*1.16+Math.sin(now*.0015+i)*2.5,x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;const g=ctx.createRadialGradient(x,y,0,x,y,10);g.addColorStop(0,'#fff');g.addColorStop(.25,i===0?'#58efff':'#8b8bff');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill()}
+// Inner reactor wheel: beveled metallic ring with precision segments.
+const ir=R*.53,bevel=ctx.createLinearGradient(c-ir,c-ir,c+ir,c+ir);bevel.addColorStop(0,'rgba(235,250,255,.88)');bevel.addColorStop(.22,'rgba(80,143,190,.8)');bevel.addColorStop(.5,'rgba(9,22,49,.99)');bevel.addColorStop(.78,'rgba(84,120,174,.78)');bevel.addColorStop(1,'rgba(220,244,255,.82)');
+arc(c,ir+R*.025,0,Math.PI*2,14,'rgba(1,7,22,.98)',14);arc(c,ir,0,Math.PI*2,8,bevel,9);arc(c,ir-R*.025,0,Math.PI*2,1.5,'rgba(107,218,255,.32)');arc(c,ir+R*.035,0,Math.PI*2,1,'rgba(170,205,255,.34)');
+for(let i=0;i<36;i++){const a=i*Math.PI*2/36+now*.00012,major=i%3===0,r1=ir+(major?R*.018:R*.025),r2=ir+(major?R*.065:R*.04);ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.strokeStyle=major?'rgba(130,225,255,.88)':'rgba(140,175,220,.38)';ctx.lineWidth=major?1.8:1;ctx.stroke()}
+for(let i=0;i<3;i++){const a=-now*.00034+i*Math.PI*2/3,x=c+Math.cos(a)*(ir+R*.012),y=c+Math.sin(a)*(ir+R*.012),g=ctx.createRadialGradient(x,y,0,x,y,R*.045);g.addColorStop(0,'#fff');g.addColorStop(.25,'#62eaff');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*.045,0,Math.PI*2);ctx.fill()}
+// Time arcs occupy the reactor rails: seconds outside, minutes and hours inside.
+arc(c,R*.88,-Math.PI/2,sa,3.2,'#61edff',13);arc(c,R*.68,-Math.PI/2,ma,4.5,'#ff5cdb',13);arc(c,R*.59,-Math.PI/2,ha,5.5,'#a78aff',12);
+for(const [a,rr,col] of [[sa,R*.88,'#eaffff'],[ma,R*.68,'#ff75df'],[ha,R*.59,'#a78aff']]){const x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;ctx.beginPath();ctx.arc(x,y,R*.018,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fill();ctx.shadowBlur=0}
+// Tiny luminous seconds craft: a compact diamond/wing marker orbiting the outside track.
+const sx=c+Math.cos(sa)*R,sy=c+Math.sin(sa)*R;ctx.save();ctx.translate(sx,sy);ctx.rotate(sa+Math.PI/2);ctx.shadowColor='#59eaff';ctx.shadowBlur=20;const ship=ctx.createLinearGradient(-R*.025,-R*.035,R*.025,R*.035);ship.addColorStop(0,'#fff');ship.addColorStop(.5,'#63eaff');ship.addColorStop(1,'#3376d8');ctx.fillStyle=ship;ctx.beginPath();ctx.moveTo(0,-R*.045);ctx.lineTo(R*.026,R*.026);ctx.lineTo(0,R*.012);ctx.lineTo(-R*.026,R*.026);ctx.closePath();ctx.fill();ctx.restore();
+// Reactor core behind the live digital readout.
+const core=ctx.createRadialGradient(c-R*.12,c-R*.14,R*.015,c,c,R*.37);core.addColorStop(0,'#263f70');core.addColorStop(.62,'#14294c');core.addColorStop(1,'#071126');ctx.fillStyle=core;ctx.beginPath();ctx.arc(c,c,R*.365,0,Math.PI*2);ctx.fill();arc(c,R*.365,0,Math.PI*2,1.5,'rgba(145,230,255,.62)',12);
 }
 function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(h12)+':'+pad(d.getMinutes());$('ampm').textContent=h24>=12?'P M':'A M';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent='12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 addEventListener('resize',resize);resize();tick();
