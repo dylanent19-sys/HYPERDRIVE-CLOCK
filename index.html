@@ -51,7 +51,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=dial.getBoundingCl
 function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}sctx.globalAlpha=1}
 function arc(c,r,a,b,width,color,glow=0){ctx.beginPath();ctx.arc(c,c,r,a,b);ctx.lineWidth=width;ctx.lineCap='round';ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.stroke();ctx.shadowBlur=0}
 function draw(now){const c=w/2,R=w*.455,d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
-const sa=sec/60*Math.PI*2-Math.PI/2,ma=min/60*Math.PI*2-Math.PI/2,ha=hr/12*Math.PI*2-Math.PI/2,pulse=.5+.5*Math.sin(now*.002);
+const sa=sec/60*Math.PI*2-Math.PI/2,ma=min/60*Math.PI*2-Math.PI/2,ha=hr/12*Math.PI*2-Math.PI/2;
 ctx.clearRect(0,0,w,h);
 const halo=ctx.createRadialGradient(c,c,R*.25,c,c,R*1.08);halo.addColorStop(0,'rgba(32,94,142,.10)');halo.addColorStop(.68,'rgba(17,46,87,.12)');halo.addColorStop(1,'rgba(20,225,255,.02)');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(c,c,R*1.08,0,Math.PI*2);ctx.fill();
 // Outer reactor halo and metallic armor rails, matching the game wheel's silhouette.
