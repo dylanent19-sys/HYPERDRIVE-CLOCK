@@ -75,7 +75,12 @@ class MainActivity : Activity() {
         fun vibrate() {
             val vibrator = activity.getSystemService(android.os.Vibrator::class.java)
             if (Build.VERSION.SDK_INT >= 26) vibrator?.vibrate(android.os.VibrationEffect.createWaveform(longArrayOf(0, 180, 100, 180, 100, 350), -1))
-            else @Suppress("DEPRECATION") vibrator?.vibrate(longArrayOf(0, 180, 100, 180, 100, 350), -1)
+            else legacyVibrate(vibrator)
+        }
+
+        @Suppress("DEPRECATION")
+        private fun legacyVibrate(vibrator: android.os.Vibrator?) {
+            vibrator?.vibrate(longArrayOf(0, 180, 100, 180, 100, 350), -1)
         }
     }
 }
