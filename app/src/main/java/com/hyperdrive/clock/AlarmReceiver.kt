@@ -51,7 +51,12 @@ class AlarmReceiver : BroadcastReceiver() {
             context.getSystemService(VibratorManager::class.java)?.defaultVibrator
         else context.getSystemService(Vibrator::class.java)
         if (Build.VERSION.SDK_INT >= 26) vibrator?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 250, 120, 250, 120, 500), -1))
-        else @Suppress("DEPRECATION") vibrator?.vibrate(longArrayOf(0, 250, 120, 250, 120, 500), -1)
+        else legacyVibrate(vibrator)
         AlarmScheduler.scheduleNextDaily(context, id, label, hour, minute)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun legacyVibrate(vibrator: Vibrator?) {
+        vibrator?.vibrate(longArrayOf(0, 250, 120, 250, 120, 500), -1)
     }
 }
