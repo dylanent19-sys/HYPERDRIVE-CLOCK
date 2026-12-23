@@ -14,7 +14,7 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50%
 .shell{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 26px) 18px calc(env(safe-area-inset-bottom) + 22px)}
 .brand{font-size:clamp(12px,3vw,15px);font-weight:950;letter-spacing:.38em;color:#c9faff;text-shadow:0 0 16px #42dfff88}
 .sub{margin-top:7px;font-size:10px;letter-spacing:.24em;color:#8ca6d8}
-.clock-wrap{width:min(88vw,440px);aspect-ratio:1;margin:auto 0;position:relative;display:grid;place-items:center;filter:drop-shadow(0 20px 38px #0009)}
+.clock-wrap{width:min(88vw,440px);aspect-ratio:1;margin:auto 0;position:relative;display:grid;place-items:center;perspective:900px;filter:drop-shadow(0 24px 42px #000b)}
 .clock-wrap:before{content:"";position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,#263d7860 0,#101b4140 48%,transparent 70%);filter:blur(12px)}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .readout{position:relative;z-index:2;text-align:center;margin-top:-2px;text-shadow:0 0 24px #51dcff55}
@@ -58,7 +58,13 @@ const halo=ctx.createRadialGradient(c,c,R*.25,c,c,R*1.08);halo.addColorStop(0,'r
 arc(c,R+R*.105,0,Math.PI*2,1.5,'rgba(0,255,210,.25)',16);
 arc(c,R+R*.075,0,Math.PI*2,2,'rgba(120,170,220,.28)',5);
 for(let i=0;i<48;i++){const a=i*Math.PI*2/48-Math.PI/2,major=i%4===0,r1=R*(major?1.015:1.035),r2=R*(major?1.105:1.065);ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.strokeStyle=major?(i%8===0?'#64efff':'#4ac8e6aa'):'rgba(130,160,190,.34)';ctx.lineWidth=major?2.2:1;ctx.stroke()}
-arc(c,R,0,Math.PI*2,21,'rgba(4,10,25,.98)',0);arc(c,R,0,Math.PI*2,13,'#263b59',4);arc(c,R-8,0,Math.PI*2,1.5,'rgba(190,225,255,.28)');arc(c,R+8,0,Math.PI*2,1.5,'rgba(150,190,220,.22)');
+// Layered metal chassis: dark underside, machined sidewall, bright upper bevel and cool rim reflections.
+arc(c,R+5,0,Math.PI*2,28,'rgba(0,0,0,.78)',8);
+const outerMetal=ctx.createLinearGradient(c-R,c-R,c+R,c+R);outerMetal.addColorStop(0,'#d8f5ff');outerMetal.addColorStop(.12,'#527b9f');outerMetal.addColorStop(.28,'#152944');outerMetal.addColorStop(.52,'#405d7d');outerMetal.addColorStop(.72,'#101d35');outerMetal.addColorStop(.9,'#8eb8d2');outerMetal.addColorStop(1,'#e4fbff');
+arc(c,R,0,Math.PI*2,22,outerMetal,7);
+arc(c,R-10,0,Math.PI*2,2,'rgba(229,250,255,.68)',5);
+arc(c,R+11,0,Math.PI*2,2,'rgba(4,8,22,.95)',0);
+arc(c,R+13,0,Math.PI*2,1,'rgba(101,231,255,.42)',7);
 for(let i=0;i<24;i++){const a=i*Math.PI*2/24-Math.PI/2,r1=R*.94,r2=R*1.06;ctx.beginPath();ctx.moveTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);ctx.lineTo(c+Math.cos(a)*r2,c+Math.sin(a)*r2);ctx.strokeStyle=i%2===0?'rgba(126,206,238,.68)':'rgba(120,160,190,.30)';ctx.lineWidth=i%2===0?1.5:1;ctx.stroke()}
 // The three orbiting reactor lights from the original HYPERDRIVE reactor track.
 for(let i=0;i<3;i++){const a=now*.00022*(i%2?-1:1)+i*Math.PI*2/3,rr=R*1.16+Math.sin(now*.0015+i)*2.5,x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;const g=ctx.createRadialGradient(x,y,0,x,y,10);g.addColorStop(0,'#fff');g.addColorStop(.25,i===0?'#58efff':'#8b8bff');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill()}
@@ -78,7 +84,22 @@ ctx.save();ctx.lineCap='round';for(let j=0;j<22;j++){const t0=j/22,t1=(j+1)/22,a
 // Soft exhaust plume extends behind the spacecraft.
 const tailX=c+Math.cos(shipAngle-.38)*R,tailY=c+Math.sin(shipAngle-.38)*R,plume=ctx.createRadialGradient(tailX,tailY,0,tailX,tailY,R*.085);plume.addColorStop(0,shipColor+'bb');plume.addColorStop(.45,shipColor+'55');plume.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=plume;ctx.beginPath();ctx.arc(tailX,tailY,R*.085,0,Math.PI*2);ctx.fill();
 // Detailed mini ship with bright canopy, swept wings and matching hour colour.
-ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI/2);ctx.scale(1.42,1.42);ctx.shadowColor=shipColor;ctx.shadowBlur=42;ctx.fillStyle=shipColor;ctx.beginPath();ctx.arc(0,0,R*.064,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(0,0,R*.064,0,Math.PI*2);ctx.stroke();const hull=ctx.createLinearGradient(-R*.052,-R*.068,R*.052,R*.068);hull.addColorStop(0,'#ffffff');hull.addColorStop(.28,shipColor);hull.addColorStop(.72,'#8cbcff');hull.addColorStop(1,'#182d58');ctx.fillStyle=hull;ctx.strokeStyle='#f4fdff';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,-R*.082);ctx.lineTo(R*.058,R*.049);ctx.lineTo(R*.016,R*.031);ctx.lineTo(0,R*.049);ctx.lineTo(-R*.016,R*.031);ctx.lineTo(-R*.058,R*.049);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowColor=shipColor;ctx.shadowBlur=18;ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(0,-R*.012,R*.013,R*.027,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.restore();
+ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI/2);ctx.scale(1.58,1.58);
+// Cast shadow and layered lower hull create a visible 3D thickness.
+ctx.save();ctx.translate(0,4);ctx.fillStyle='#030817';ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-R*.082);ctx.lineTo(R*.066,R*.048);ctx.lineTo(R*.018,R*.034);ctx.lineTo(0,R*.057);ctx.lineTo(-R*.018,R*.034);ctx.lineTo(-R*.066,R*.048);ctx.closePath();ctx.fill();ctx.restore();
+// Bright ion engine pods and wing undersides.
+ctx.shadowColor=shipColor;ctx.shadowBlur=22;ctx.fillStyle=shipColor;ctx.beginPath();ctx.ellipse(-R*.039,R*.025,R*.012,R*.025,-.35,0,Math.PI*2);ctx.ellipse(R*.039,R*.025,R*.012,R*.025,.35,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+// Main hull with a multi-stop metallic highlight.
+const hull=ctx.createLinearGradient(-R*.06,-R*.07,R*.06,R*.065);hull.addColorStop(0,'#ffffff');hull.addColorStop(.16,'#d9faff');hull.addColorStop(.32,shipColor);hull.addColorStop(.58,'#7198c9');hull.addColorStop(.82,'#263d69');hull.addColorStop(1,'#09142b');
+ctx.fillStyle=hull;ctx.strokeStyle='#f4fdff';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(0,-R*.09);ctx.lineTo(R*.067,R*.047);ctx.lineTo(R*.018,R*.027);ctx.lineTo(0,R*.055);ctx.lineTo(-R*.018,R*.027);ctx.lineTo(-R*.067,R*.047);ctx.closePath();ctx.fill();ctx.stroke();
+// Raised wing panels, engraved panel lines and bright leading edges.
+ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(0,-R*.066);ctx.lineTo(R*.052,R*.04);ctx.lineTo(R*.014,R*.018);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,-R*.066);ctx.lineTo(-R*.052,R*.04);ctx.lineTo(-R*.014,R*.018);ctx.closePath();ctx.fill();
+ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-R*.046,R*.032);ctx.lineTo(-R*.012,R*.012);ctx.moveTo(R*.046,R*.032);ctx.lineTo(R*.012,R*.012);ctx.stroke();
+// Glass cockpit with a cool specular highlight.
+const glass=ctx.createLinearGradient(-R*.015,-R*.045,R*.018,R*.012);glass.addColorStop(0,'#ffffff');glass.addColorStop(.25,'#c8faff');glass.addColorStop(.55,'#54cfff');glass.addColorStop(1,'#153b70');ctx.fillStyle=glass;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-R*.018,R*.014,R*.029,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ctx.shadowColor=shipColor;ctx.shadowBlur=28;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,-R*.083,R*.008,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+// Outer energy aura keeps the spacecraft legible at phone size.
+ctx.strokeStyle=shipColor;ctx.globalAlpha=.7;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,R*.078,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;ctx.restore();
 // Reactor core behind the live digital readout.
 const core=ctx.createRadialGradient(c-R*.12,c-R*.14,R*.015,c,c,R*.37);core.addColorStop(0,'#263f70');core.addColorStop(.62,'#14294c');core.addColorStop(1,'#071126');ctx.fillStyle=core;ctx.beginPath();ctx.arc(c,c,R*.365,0,Math.PI*2);ctx.fill();arc(c,R*.365,0,Math.PI*2,1.5,'rgba(145,230,255,.62)',12);
 }
