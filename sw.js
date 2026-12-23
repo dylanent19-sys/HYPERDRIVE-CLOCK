@@ -1,4 +1,4 @@
-const CACHE_NAME = "hyperdrive-clock-v10";
+const CACHE_NAME = "hyperdrive-clock-v11";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
