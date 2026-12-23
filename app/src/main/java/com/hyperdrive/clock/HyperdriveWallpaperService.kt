@@ -93,9 +93,38 @@ class HyperdriveWallpaperService : WallpaperService() {
             val now = System.currentTimeMillis()
             val elapsed = SystemClock.uptimeMillis()
             val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-            val hue = floatArrayOf(190f, 215f, 265f, 315f, 35f, 165f)[(hour / 4).coerceIn(0, 5)]
-            val cyan = Color.HSVToColor(floatArrayOf(hue, .72f, 1f))
-            val pink = Color.HSVToColor(floatArrayOf((hue + 92f) % 360f, .68f, 1f))
+            val wallpaperTheme = getSharedPreferences("hyperdrive_wallpaper_prefs", MODE_PRIVATE)
+                .getString("theme", "default") ?: "default"
+            val hue = when (wallpaperTheme) {
+                "nebula" -> 278f
+                "solar" -> 38f
+                "aurora" -> 158f
+                "ice" -> 198f
+                else -> 190f
+            }
+            val secondaryHue = when (wallpaperTheme) {
+                "nebula" -> 326f
+                "solar" -> 12f
+                "aurora" -> 205f
+                "ice" -> 224f
+                else -> 315f
+            }
+            val backgroundGlow = when (wallpaperTheme) {
+                "nebula" -> Color.rgb(64, 25, 105)
+                "solar" -> Color.rgb(92, 38, 13)
+                "aurora" -> Color.rgb(12, 72, 58)
+                "ice" -> Color.rgb(15, 54, 91)
+                else -> Color.rgb(23, 38, 83)
+            }
+            val backgroundMid = when (wallpaperTheme) {
+                "nebula" -> Color.rgb(19, 10, 43)
+                "solar" -> Color.rgb(32, 15, 13)
+                "aurora" -> Color.rgb(5, 28, 34)
+                "ice" -> Color.rgb(7, 20, 43)
+                else -> Color.rgb(8, 15, 38)
+            }
+            val cyan = Color.HSVToColor(floatArrayOf(hue, .78f, 1f))
+            val pink = Color.HSVToColor(floatArrayOf(secondaryHue, .76f, 1f))
             val cx = w * .5f
             val cy = h * .425f
             val radius = min(w * .425f, h * .215f)
@@ -103,7 +132,7 @@ class HyperdriveWallpaperService : WallpaperService() {
 
             canvas.drawColor(Color.rgb(3, 7, 20))
             paint.shader = RadialGradient(cx, cy, h * .78f,
-                intArrayOf(Color.rgb(23, 38, 83), Color.rgb(8, 15, 38), Color.rgb(3, 7, 20)),
+                intArrayOf(backgroundGlow, backgroundMid, Color.rgb(3, 7, 20)),
                 floatArrayOf(0f, .52f, 1f), Shader.TileMode.CLAMP)
             paint.style = Paint.Style.FILL
             canvas.drawRect(0f, 0f, w, h, paint)
@@ -207,7 +236,7 @@ class HyperdriveWallpaperService : WallpaperService() {
             canvas.translate(sx, sy)
             canvas.rotate(Math.toDegrees(angle).toFloat() + 90f)
             canvas.scale(1.42f, 1.42f)
-            val shipHue = floatArrayOf(190f,265f,42f,315f,198f,25f,168f,278f,350f,188f,105f,48f)[hour % 12]
+            val shipHue = hue
             val shipColor = Color.HSVToColor(floatArrayOf(shipHue,.82f,1f))
             val shipPath = Path().apply {
                 moveTo(0f,-radius*.065f); lineTo(radius*.125f,radius*.038f)
@@ -247,10 +276,9 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.clearShadowLayer()
 
             // Multicolour breathing core and orbital particles from the opening-page reactor.
-            val moodHue=when(hour){in 5..8->38f;in 9..15->188f;in 16..18->205f;in 19..21->282f;else->226f}
-            val reactorHue=(moodHue+sin(elapsed*.00018).toFloat()*13f+360f)%360f
+            val reactorHue=(hue+sin(elapsed*.00018).toFloat()*8f+360f)%360f
             val reactorColor=Color.HSVToColor(floatArrayOf(reactorHue,.88f,1f))
-            val reactorAlt=Color.HSVToColor(floatArrayOf((reactorHue+82f)%360f,.92f,1f))
+            val reactorAlt=Color.HSVToColor(floatArrayOf((secondaryHue+sin(elapsed*.00016).toFloat()*5f+360f)%360f,.92f,1f))
             val breath=.5f+.5f*sin(elapsed*.00135).toFloat()
             paint.style=Paint.Style.FILL
             paint.shader=RadialGradient(cx-radius*.12f,cy-radius*.14f,radius*.36f,
