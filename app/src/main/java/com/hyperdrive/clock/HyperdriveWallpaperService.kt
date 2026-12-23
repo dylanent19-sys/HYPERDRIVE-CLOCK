@@ -202,6 +202,36 @@ class HyperdriveWallpaperService : WallpaperService() {
             canvas.drawPath(ship, paint)
             canvas.restore()
 
+            // Signature HYPERDRIVE swept-wing interceptor overlay.
+            canvas.save()
+            canvas.translate(sx, sy)
+            canvas.rotate(Math.toDegrees(angle).toFloat() + 90f)
+            canvas.scale(1.42f, 1.42f)
+            val shipHue = floatArrayOf(190f,265f,42f,315f,198f,25f,168f,278f,350f,188f,105f,48f)[hour % 12]
+            val shipColor = Color.HSVToColor(floatArrayOf(shipHue,.82f,1f))
+            val shipPath = Path().apply {
+                moveTo(0f,-radius*.065f); lineTo(radius*.125f,radius*.038f)
+                lineTo(radius*.073f,radius*.029f); lineTo(radius*.043f,radius*.078f)
+                lineTo(0f,radius*.046f); lineTo(-radius*.043f,radius*.078f)
+                lineTo(-radius*.073f,radius*.029f); lineTo(-radius*.125f,radius*.038f); close()
+            }
+            paint.style=Paint.Style.FILL
+            paint.shader=LinearGradient(-radius*.12f,-radius*.03f,radius*.12f,radius*.08f,
+                intArrayOf(Color.rgb(23,35,63),shipColor,Color.WHITE,shipColor,Color.rgb(23,35,63)),null,Shader.TileMode.CLAMP)
+            canvas.drawPath(shipPath,paint); paint.shader=null
+            paint.style=Paint.Style.STROKE; paint.strokeWidth=1.5f; paint.color=Color.rgb(225,248,255); canvas.drawPath(shipPath,paint)
+            val hull=Path().apply { moveTo(0f,-radius*.112f); lineTo(radius*.043f,radius*.052f); lineTo(radius*.014f,radius*.039f); lineTo(0f,radius*.072f); lineTo(-radius*.014f,radius*.039f); lineTo(-radius*.043f,radius*.052f); close() }
+            paint.style=Paint.Style.FILL
+            paint.shader=LinearGradient(-radius*.04f,-radius*.1f,radius*.045f,radius*.08f,
+                intArrayOf(Color.WHITE,Color.rgb(185,213,232),Color.rgb(50,80,115),Color.rgb(232,250,255)),null,Shader.TileMode.CLAMP)
+            canvas.drawPath(hull,paint); paint.shader=null
+            paint.style=Paint.Style.STROKE; paint.strokeWidth=1.3f; paint.color=Color.WHITE; canvas.drawPath(hull,paint)
+            val cockpit=Path().apply { moveTo(0f,-radius*.078f); quadTo(radius*.024f,-radius*.04f,0f,-radius*.012f); quadTo(-radius*.024f,-radius*.04f,0f,-radius*.078f); close() }
+            paint.style=Paint.Style.FILL; paint.shader=LinearGradient(0f,-radius*.08f,0f,-radius*.01f,
+                intArrayOf(Color.WHITE,Color.rgb(185,245,255),Color.rgb(38,120,168),Color.rgb(7,27,56)),null,Shader.TileMode.CLAMP)
+            canvas.drawPath(cockpit,paint); paint.shader=null
+            canvas.restore()
+
             // Inner reactor core and a dark plate behind the time for strong contrast.
             paint.style = Paint.Style.FILL
             paint.shader = RadialGradient(cx, cy, radius * .68f,
@@ -215,6 +245,34 @@ class HyperdriveWallpaperService : WallpaperService() {
             paint.setShadowLayer(13f, 0f, 0f, cyan)
             canvas.drawCircle(cx, cy, radius * .65f, paint)
             paint.clearShadowLayer()
+
+            // Multicolour breathing core and orbital particles from the opening-page reactor.
+            val moodHue=when(hour){in 5..8->38f;in 9..15->188f;in 16..18->205f;in 19..21->282f;else->226f}
+            val reactorHue=(moodHue+sin(elapsed*.00018).toFloat()*13f+360f)%360f
+            val reactorColor=Color.HSVToColor(floatArrayOf(reactorHue,.88f,1f))
+            val reactorAlt=Color.HSVToColor(floatArrayOf((reactorHue+82f)%360f,.92f,1f))
+            val breath=.5f+.5f*sin(elapsed*.00135).toFloat()
+            paint.style=Paint.Style.FILL
+            paint.shader=RadialGradient(cx-radius*.12f,cy-radius*.14f,radius*.36f,
+                intArrayOf(Color.HSVToColor(floatArrayOf(reactorHue,.55f,.40f)),Color.HSVToColor(floatArrayOf((reactorHue+24f)%360f,.52f,.22f)),Color.rgb(7,17,38)),null,Shader.TileMode.CLAMP)
+            canvas.drawCircle(cx,cy,radius*(.365f+breath*.009f),paint); paint.shader=null
+            paint.style=Paint.Style.STROKE; paint.strokeWidth=2f+breath*1.2f; paint.color=reactorColor
+            paint.setShadowLayer(18f+breath*10f,0f,0f,reactorColor); canvas.drawCircle(cx,cy,radius*(.365f+breath*.009f),paint); paint.clearShadowLayer()
+            paint.strokeWidth=2f; paint.color=reactorColor; paint.setShadowLayer(10f,0f,0f,reactorColor)
+            canvas.drawArc(cx-radius*.405f,cy-radius*.405f,cx+radius*.405f,cy+radius*.405f,(elapsed*.011f)%360f,68f,false,paint)
+            paint.color=reactorAlt
+            canvas.drawArc(cx-radius*.425f,cy-radius*.425f,cx+radius*.425f,cy+radius*.425f,(-elapsed*.015f)%360f,88f,false,paint)
+            paint.clearShadowLayer()
+            for(i in 0 until 30){
+                val a=elapsed*(.00022+(i%4)*.000055)+i*2.399963
+                val rr=radius*(.245f+(i%5)*.021f)
+                val twinkle=.35f+.65f*(.5f+.5f*sin(elapsed*.004+i*1.7).toFloat())
+                paint.style=Paint.Style.FILL; paint.color=if(i%4==0)reactorAlt else reactorColor
+                paint.alpha=(twinkle*255).toInt().coerceIn(0,255)
+                paint.setShadowLayer(7f,0f,0f,paint.color)
+                canvas.drawCircle(cx+cos(a).toFloat()*rr,cy+sin(a).toFloat()*rr,radius*(.0035f+(i%3)*.0015f),paint)
+                paint.clearShadowLayer(); paint.alpha=255
+            }
 
             // A subtle glass-dark backing keeps the time legible over every reactor color.
             paint.style = Paint.Style.FILL
