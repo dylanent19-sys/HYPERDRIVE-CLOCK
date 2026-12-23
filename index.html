@@ -291,7 +291,7 @@ const dial=document.getElementById('dial'),ctx=dial.getContext('2d'),stars=docum
 const $=id=>document.getElementById(id);
 let w=0,h=0,dpr=1,starDots=[],shipPhase=-Math.PI/2,shipLast=0,use24=false,shipSpeed=2.25,shipEffect='ion';
 try{use24=localStorage.getItem('hyperdrive-time-format')==='24'}catch(_){} 
-function setTimeFormat(next){use24=!!next;try{localStorage.setItem('hyperdrive-time-format',use24?'24':'12')}catch(_){}const label=$('format'),toggle=$('formatToggle');if(label)label.textContent=use24?'24 HOUR':'12 HOUR';if(toggle){toggle.setAttribute('aria-pressed',String(use24));toggle.setAttribute('aria-label',use24?'Switch to 12-hour time':'Switch to 24-hour time')}tick();updateWorld()}
+function setTimeFormat(next){use24=!!next;try{localStorage.setItem('hyperdrive-time-format',use24?'24':'12')}catch(_){}const label=$('format'),toggle=$('formatToggle');if(label)label.textContent=use24?'24 HOUR':'12 HOUR';if(toggle){toggle.setAttribute('aria-pressed',String(use24));toggle.setAttribute('aria-label',use24?'Switch to 12-hour time':'Switch to 24-hour time')}updateTimeReadout();updateWorld()}
 function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=dial.getBoundingClientRect();w=r.width;h=r.height;dial.width=Math.round(w*dpr);dial.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars.width=Math.round(innerWidth*dpr);stars.height=Math.round(innerHeight*dpr);sctx.setTransform(dpr,0,0,dpr,0,0);starDots=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.2,a:Math.random()*.65+.15,p:Math.random()*6.28}));drawStars(0)}
 function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}
  // Rare, soft shooting stars stay in the outer background, away from the clock face.
@@ -459,7 +459,8 @@ ctx.restore();
  setInterval(()=>{checkAlarms();updateTimer();updateStopwatch();updateWorld();updateFocusMission()},250);
  renderAlarms();renderMissionControl();syncNativeAlarms();
 
- function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
+ function updateTimeReadout(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR'}
+function tick(){updateTimeReadout();draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
 $('formatToggle').addEventListener('click',()=>setTimeFormat(!use24));
 setTimeFormat(use24);
 const clockWrap=document.querySelector('.clock-wrap');clockWrap.classList.add('starting');setTimeout(()=>clockWrap.classList.remove('starting'),2500);
