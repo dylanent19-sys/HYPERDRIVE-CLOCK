@@ -598,7 +598,7 @@ class HyperdriveWallpaperService : WallpaperService() {
 
             // Same header, caption and three footer modules as the home clock.
             paint.textAlign = Paint.Align.CENTER
-            paint.typeface = Typeface.create("sans-serif", Typeface.BLACK)
+            paint.typeface = Typeface.create("sans-serif", Typeface.BOLD)
             paint.textSize = min(w * .035f, 24f)
             paint.color = accent
             paint.setShadowLayer(16f, 0f, 0f, Color.argb(130, 66, 223, 255))
