@@ -16,6 +16,9 @@ body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50%
 .sub{margin-top:7px;font-size:10px;letter-spacing:.24em;color:#8ca6d8}
 .clock-wrap{width:min(88vw,440px);aspect-ratio:1;margin:auto 0;position:relative;display:grid;place-items:center;perspective:900px;filter:drop-shadow(0 24px 42px #000b)}
 .clock-wrap:before{content:"";position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle,#263d7860 0,#101b4140 48%,transparent 70%);filter:blur(12px)}
+.clock-wrap:after{content:"";position:absolute;inset:1.5%;border-radius:50%;border:2px solid rgba(90,232,255,0);pointer-events:none;opacity:0}
+.clock-wrap.starting:after{animation:reactorStart 2.4s ease-out both}
+@keyframes reactorStart{0%{opacity:0;transform:scale(.82);border-color:rgba(85,240,255,0)}22%{opacity:1;border-color:rgba(85,240,255,.85);box-shadow:0 0 34px rgba(85,240,255,.5),inset 0 0 24px rgba(85,240,255,.18)}100%{opacity:0;transform:scale(1.06);border-color:rgba(167,139,250,0)}}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .readout{position:relative;z-index:2;text-align:center;margin-top:-2px;padding:0 4px;border:0;border-radius:0;background:transparent;box-shadow:none;text-shadow:0 2px 5px #000,0 0 18px #51dcff99;backdrop-filter:none;max-width:72%}
 .time{font-variant-numeric:tabular-nums;font-size:clamp(30px,8vw,44px);font-weight:900;letter-spacing:-.055em;line-height:1;color:#fff;text-shadow:0 2px 4px #000,0 0 12px #54dfff,0 0 26px #237bff99;-webkit-text-stroke:.35px rgba(255,255,255,.75)}
@@ -24,7 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .caption{position:absolute;bottom:13%;font-size:9px;letter-spacing:.32em;color:#7c9acb}
 .footer{display:flex;gap:10px;width:min(100%,390px);justify-content:center}
 .pill{border:1px solid #5ce6ff55;background:linear-gradient(145deg,#1b3261dd,#11162ee8);box-shadow:inset 0 1px #ffffff26,0 5px 0 #080d20,0 10px 22px #0007;border-radius:15px;padding:12px 16px;color:#dffaff;font-size:11px;font-weight:850;letter-spacing:.13em;min-width:0;flex:1;text-align:center}
-.pill span{display:block;color:#69dfff;font-size:9px;margin-top:5px;letter-spacing:.16em}.power-track{height:4px;margin:7px auto 0;width:76%;border-radius:8px;background:#071326;overflow:hidden;box-shadow:inset 0 1px 3px #000}.power-fill{height:100%;width:84%;border-radius:8px;background:linear-gradient(90deg,#4ceaff,#9a7cff,#ff63d9);box-shadow:0 0 9px #5ceaff;transform-origin:left center}
+.pill span{display:block;color:#69dfff;font-size:9px;margin-top:5px;letter-spacing:.16em}.pill.button{font-family:inherit;cursor:pointer}.pill.button:active{transform:translateY(1px)}.power-track{height:4px;margin:7px auto 0;width:76%;border-radius:8px;background:#071326;overflow:hidden;box-shadow:inset 0 1px 3px #000}.power-fill{height:100%;width:84%;border-radius:8px;background:linear-gradient(90deg,#4ceaff,#9a7cff,#ff63d9);box-shadow:0 0 9px #5ceaff;transform-origin:left center}
 @media(max-height:650px){.shell{padding-top:14px;padding-bottom:12px}.clock-wrap{width:min(70vw,340px)}.date{margin-top:8px}}
 </style>
 </head>
@@ -39,16 +42,18 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
   </section>
   <footer class="footer">
     <div class="pill">SECONDS<span id="seconds">00</span></div>
-    <div class="pill">TIME FORMAT<span id="format">24 HOUR</span></div>
+    <button class="pill button" id="formatToggle" type="button" aria-label="Switch time format">TIME FORMAT<span id="format">12 HOUR</span></button>
     <div class="pill">REACTOR POWER<span id="power">84%</span><div class="power-track"><div class="power-fill" id="powerFill"></div></div></div>
   </footer>
 </main>
 <script>
 (()=>{'use strict';
 const dial=document.getElementById('dial'),ctx=dial.getContext('2d'),stars=document.getElementById('stars'),sctx=stars.getContext('2d');
-const $=id=>document.getElementById(id);let w=0,h=0,dpr=1,starDots=[],shipPhase=-Math.PI/2,shipLast=0;
+const $=id=>document.getElementById(id);let w=0,h=0,dpr=1,starDots=[],shipPhase=-Math.PI/2,shipLast=0,use24=false;
 function resize(){dpr=Math.min(devicePixelRatio||1,2);const r=dial.getBoundingClientRect();w=r.width;h=r.height;dial.width=Math.round(w*dpr);dial.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars.width=Math.round(innerWidth*dpr);stars.height=Math.round(innerHeight*dpr);sctx.setTransform(dpr,0,0,dpr,0,0);starDots=Array.from({length:105},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.2,a:Math.random()*.65+.15,p:Math.random()*6.28}));drawStars(0)}
-function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}sctx.globalAlpha=1}
+function drawStars(t){sctx.clearRect(0,0,innerWidth,innerHeight);for(const p of starDots){sctx.globalAlpha=p.a*(.72+.28*Math.sin(t*.001+p.p));sctx.fillStyle='#c9efff';sctx.beginPath();sctx.arc(p.x,p.y,p.r,0,Math.PI*2);sctx.fill()}
+ // Rare, soft shooting stars stay in the outer background, away from the clock face.
+ for(let i=0;i<3;i++){const cycle=(t*.000055+i*.37)%1;if(cycle<.085){const q=cycle/.085,x=innerWidth*(.12+i*.34)+q*105,y=innerHeight*(.12+i*.19)+q*65;sctx.globalAlpha=Math.sin(q*Math.PI)*.65;sctx.strokeStyle=i===1?'#c9aaff':'#9cefff';sctx.lineWidth=1.4;sctx.shadowColor=sctx.strokeStyle;sctx.shadowBlur=9;sctx.beginPath();sctx.moveTo(x-34,y-20);sctx.lineTo(x,y);sctx.stroke();sctx.shadowBlur=0}}sctx.globalAlpha=1}
 function arc(c,r,a,b,width,color,glow=0){ctx.beginPath();ctx.arc(c,c,r,a,b);ctx.lineWidth=width;ctx.lineCap='round';ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=glow;ctx.stroke();ctx.shadowBlur=0}
 function draw(now){const c=w/2,R=w*.455,d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000,min=d.getMinutes()+sec/60,hr=(d.getHours()%12)+min/60;
 const sa=sec/60*Math.PI*2-Math.PI/2,ma=min/60*Math.PI*2-Math.PI/2,ha=hr/12*Math.PI*2-Math.PI/2;
@@ -84,9 +89,9 @@ shipPhase=(shipPhase+frameDelta*2.25)%(Math.PI*2);
 const shipAngle=shipPhase,shipX=c+Math.cos(shipAngle)*R*.88,shipY=c+Math.sin(shipAngle)*R*.88;
 // Position follows the orbit; nose points along its forward tangent.
 ctx.save();ctx.translate(shipX,shipY);ctx.rotate(shipAngle+Math.PI);ctx.scale(1.42,1.42);
-const pulse=.72+.28*Math.sin(now*.012);
+const pulse=.72+.28*Math.sin(now*.012),engineFlare=1+.22*Math.max(0,Math.sin(now*.004));
 // Signature game-style main flame: bright at the nozzle, coloured and tapered as it fades.
-const plumeLength=R*.31,plume=ctx.createLinearGradient(0,R*.055,0,R*.055+plumeLength);
+const plumeLength=R*.31*engineFlare,plume=ctx.createLinearGradient(0,R*.055,0,R*.055+plumeLength);
 plume.addColorStop(0,'rgba(255,255,255,'+(.95*pulse)+')');plume.addColorStop(.16,shipColor+'ee');plume.addColorStop(.43,shipColor+'aa');plume.addColorStop(1,shipColor+'00');
 ctx.shadowColor=shipColor;ctx.shadowBlur=22;ctx.fillStyle=plume;ctx.beginPath();ctx.moveTo(-R*.018,R*.052);ctx.quadraticCurveTo(-R*.03,R*.13,0,R*.055+plumeLength);ctx.quadraticCurveTo(R*.03,R*.13,R*.018,R*.052);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
 // Twin side-ion ribbons, matching the game ship's coloured tail fins.
@@ -116,7 +121,12 @@ ctx.restore();
  energy.addColorStop(0,`hsla(${reactorHue} 92% 58% / .22)`);energy.addColorStop(.58,`hsla(${(reactorHue+48)%360} 88% 48% / .12)`);energy.addColorStop(1,'rgba(0,0,0,0)');
  ctx.fillStyle=energy;ctx.beginPath();ctx.arc(c,c,R*.36,0,Math.PI*2);ctx.fill();ctx.restore();
  arc(c,coreRadius,0,Math.PI*2,1.8+breath*1.2,reactorColor,16+breath*10);
- const sweep=now*.0007;arc(c,R*.34,sweep,sweep+.72,3.2,reactorAlt,18);
+// Fine rotating energy tracks hug the core perimeter and never cross the clock readout.
+ const ringA=now*.00019,ringB=-now*.00027;arc(c,R*.405,ringA,ringA+1.18,1.7,`hsla(${reactorHue} 95% 72% / .48)`,10);arc(c,R*.425,ringB,ringB+1.55,1.1,`hsla(${(reactorHue+92)%360} 95% 72% / .34)`,8);
+ for(let i=0;i<8;i++){const a=ringA+i*Math.PI/4,rr=R*.405,x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;ctx.fillStyle=i%2?reactorAlt:reactorColor;ctx.globalAlpha=.35+.35*Math.sin(now*.002+i);ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=8;ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;
+ // Brief electric sparks flicker around the outer reactor rim, never over the centre.
+ for(let i=0;i<5;i++){const phase=(now*.0017+i*.213)%1;if(phase<.16){const a=now*.0004+i*2.4,rr=R*.455,x=c+Math.cos(a)*rr,y=c+Math.sin(a)*rr;ctx.save();ctx.globalAlpha=(.16-phase)*5.2;ctx.strokeStyle=i%2?reactorAlt:'#eaffff';ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=12;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x-4,y-5);ctx.lineTo(x+1,y);ctx.lineTo(x-2,y+5);ctx.stroke();ctx.restore()}}
+  const sweep=now*.0007;arc(c,R*.34,sweep,sweep+.72,3.2,reactorAlt,18);
  // Tiny orbital particles circle the core at different speeds and depths.
  for(let i=0;i<30;i++){const a=now*(.00022+(i%4)*.000055)+i*2.399963,orbit=R*(.245+(i%5)*.021),x=c+Math.cos(a)*orbit,y=c+Math.sin(a)*orbit,size=R*(.0035+(i%3)*.0015),twinkle=.35+.65*(.5+.5*Math.sin(now*.004+i*1.7));ctx.globalAlpha=twinkle;ctx.fillStyle=i%4===0?reactorAlt:reactorColor;ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=7;ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.shadowBlur=0;
  // At each new hour, a short warp pulse expands across the reactor.
@@ -125,7 +135,9 @@ ctx.restore();
  const pulseGlow=ctx.createRadialGradient(c,c,R*.12,c,c,R*.35);pulseGlow.addColorStop(0,'rgba(0,0,0,0)');pulseGlow.addColorStop(.72,`hsla(${(reactorHue+180)%360} 90% 58% / ${.06+breath*.06})`);pulseGlow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=pulseGlow;ctx.beginPath();ctx.arc(c,c,R*.35,0,Math.PI*2);ctx.fill();
  const power=78+Math.round((.5+.5*Math.sin(now*.0008))*19);$('power').textContent=power+'%';$('powerFill').style.width=power+'%';
 }
-function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(h12)+':'+pad(d.getMinutes());$('ampm').textContent=h24>=12?'P M':'A M';$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent='12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
+function tick(){const d=new Date(),h24=d.getHours(),h12=h24%12||12;const pad=n=>String(n).padStart(2,'0');$('time').textContent=pad(use24?h24:h12)+':'+pad(d.getMinutes());$('ampm').textContent=use24?'24H':(h24>=12?'P M':'A M');$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('seconds').textContent=pad(d.getSeconds());$('format').textContent=use24?'24 HOUR':'12 HOUR';draw(performance.now());drawStars(performance.now());requestAnimationFrame(tick)}
+$('formatToggle').addEventListener('click',()=>{use24=!use24});
+const clockWrap=document.querySelector('.clock-wrap');clockWrap.classList.add('starting');setTimeout(()=>clockWrap.classList.remove('starting'),2500);
 addEventListener('resize',resize);resize();tick();
 })();
 </script>
